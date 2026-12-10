@@ -9,6 +9,8 @@ export interface User {
   teacherId?: string | null;
   organization?: string;
   classGrade?: string;
+  avatar?: string | null;
+  authProvider?: 'local' | 'google';
   plainPassword?: string;
   isTrial?: boolean;
   trialExpiresAt?: string | null;
@@ -181,6 +183,11 @@ export interface AuthResponse {
 export interface LoginPayload {
   email: string;
   password: string;
+}
+
+export interface GoogleLoginPayload {
+  idToken?: string;
+  accessToken?: string;
 }
 
 export interface RegisterPayload {

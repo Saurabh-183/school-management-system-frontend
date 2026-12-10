@@ -16,6 +16,7 @@ import {
   CircularProgress,
   IconButton,
   InputAdornment,
+  Divider,
 } from '@mui/material';
 import {
   Close as CloseIcon,
@@ -28,6 +29,7 @@ import {
 } from '@mui/icons-material';
 import { api } from '@/lib/api';
 import { User } from '@/lib/types';
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 
 interface MuiAuthModalProps {
   open: boolean;
@@ -217,6 +219,20 @@ export function MuiAuthModal({ open, onClose, onAuthSuccess }: MuiAuthModalProps
             >
               {loading ? 'Signing In...' : 'Sign In'}
             </Button>
+
+            <Divider sx={{ my: 0.5, fontSize: '0.75rem', color: 'text.secondary', fontWeight: 600 }}>
+              OR
+            </Divider>
+
+            <GoogleSignInButton
+              disabled={loading}
+              label="Continue with Google"
+              onAuthSuccess={(user) => {
+                onAuthSuccess(user);
+                onClose();
+              }}
+              onError={(msg) => setErrorMsg(msg)}
+            />
           </Box>
         )}
 
@@ -329,6 +345,20 @@ export function MuiAuthModal({ open, onClose, onAuthSuccess }: MuiAuthModalProps
             >
               {loading ? 'Creating Account...' : 'Register & Start 72-Hour Free Trial'}
             </Button>
+
+            <Divider sx={{ my: 0.5, fontSize: '0.75rem', color: 'text.secondary', fontWeight: 600 }}>
+              OR
+            </Divider>
+
+            <GoogleSignInButton
+              disabled={loading}
+              label="Sign up with Google (72-Hour Trial)"
+              onAuthSuccess={(user) => {
+                onAuthSuccess(user);
+                onClose();
+              }}
+              onError={(msg) => setErrorMsg(msg)}
+            />
           </Box>
         )}
       </DialogContent>

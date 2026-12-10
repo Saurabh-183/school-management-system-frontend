@@ -15,6 +15,7 @@ import {
   IconButton,
   InputAdornment,
   Container,
+  Divider,
 } from '@mui/material';
 import {
   Visibility,
@@ -28,6 +29,7 @@ import {
 } from '@mui/icons-material';
 import { api } from '@/lib/api';
 import { User } from '@/lib/types';
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 
 interface MuiAuthScreenProps {
   onAuthSuccess: (user: User) => void;
@@ -254,6 +256,17 @@ export function MuiAuthScreen({ onAuthSuccess }: MuiAuthScreenProps) {
                 >
                   {loading ? 'Authenticating & Verifying...' : 'Sign In to Portal'}
                 </Button>
+
+                <Divider sx={{ my: 0.5, fontSize: '0.75rem', color: 'text.secondary', fontWeight: 600 }}>
+                  OR
+                </Divider>
+
+                <GoogleSignInButton
+                  disabled={loading}
+                  label="Continue with Google"
+                  onAuthSuccess={onAuthSuccess}
+                  onError={(msg) => setErrorMsg(msg)}
+                />
               </Box>
             )}
 
@@ -386,6 +399,17 @@ export function MuiAuthScreen({ onAuthSuccess }: MuiAuthScreenProps) {
                 >
                   {loading ? 'Creating Student Account...' : 'Register & Start 72-Hour Free Trial'}
                 </Button>
+
+                <Divider sx={{ my: 0.5, fontSize: '0.75rem', color: 'text.secondary', fontWeight: 600 }}>
+                  OR
+                </Divider>
+
+                <GoogleSignInButton
+                  disabled={loading}
+                  label="Sign up with Google (72-Hour Trial)"
+                  onAuthSuccess={onAuthSuccess}
+                  onError={(msg) => setErrorMsg(msg)}
+                />
               </Box>
             )}
           </CardContent>

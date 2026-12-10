@@ -136,6 +136,8 @@ export function MuiNavbar({
           {currentUser ? (
             <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1 }, p: { xs: 0.4, sm: 0.6 }, pr: { xs: 0.8, sm: 1.2 }, pl: { xs: 0.6, sm: 1 }, borderRadius: 2, bgcolor: '#f1f5f9', border: '1px solid #e2e8f0' }}>
               <Avatar
+                src={currentUser.avatar || undefined}
+                alt={currentUser.fullName}
                 sx={{
                   width: { xs: 26, sm: 30 },
                   height: { xs: 26, sm: 30 },

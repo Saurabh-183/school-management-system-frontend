@@ -6,6 +6,7 @@ import {
   UserSessionsResponse,
   AuthResponse,
   LoginPayload,
+  GoogleLoginPayload,
   RegisterPayload,
   NotificationsResponse,
   AppNotification,
@@ -108,6 +109,17 @@ export const api = {
   // Authentication & RBAC APIs
   async login(payload: LoginPayload): Promise<AuthResponse> {
     const res = await fetch(`${API_BASE_URL}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await handleResponse<AuthResponse>(res);
+    setStoredAuth(data.accessToken, data.user);
+    return data;
+  },
+
+  async googleLogin(payload: GoogleLoginPayload): Promise<AuthResponse> {
+    const res = await fetch(`${API_BASE_URL}/auth/google`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
