@@ -188,12 +188,12 @@ export function GoogleSignInButton({
         textTransform: 'none',
         fontSize: '0.92rem',
         borderRadius: 2,
-        borderColor: '#cbd5e1',
-        color: '#0f172a',
-        bgcolor: '#ffffff',
+        borderColor: 'divider',
+        color: 'text.primary',
+        bgcolor: 'background.paper',
         '&:hover': {
-          borderColor: '#94a3b8',
-          bgcolor: '#f8fafc',
+          borderColor: 'text.secondary',
+          bgcolor: 'action.hover',
         },
       }}
     >

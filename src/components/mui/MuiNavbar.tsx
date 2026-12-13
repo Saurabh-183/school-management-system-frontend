@@ -17,15 +17,17 @@ import {
   School as SchoolIcon,
   Add as AddIcon,
   PersonAdd as PersonAddIcon,
-  Code as CodeIcon,
   Login as LoginIcon,
   Logout as LogoutIcon,
   SupervisorAccount as AdminIcon,
   Security as SecurityIcon,
   Person as TeacherIcon,
   Notifications as NotificationsIcon,
+  DarkMode as DarkModeIcon,
+  LightMode as LightModeIcon,
 } from '@mui/icons-material';
 import { User, UserRole } from '@/lib/types';
+import { ThemeMode } from '@/theme/theme';
 
 interface MuiNavbarProps {
   users: User[];
@@ -34,13 +36,14 @@ interface MuiNavbarProps {
   onUserChange: (userId: string) => void;
   onOpenCreateSession: () => void;
   onOpenCreateUser: () => void;
-  onOpenInspector: () => void;
   onOpenAuthModal: () => void;
   onLogout: () => void;
   isImpersonating?: boolean;
   onExitImpersonation?: () => void;
   unreadNotificationsCount?: number;
   onOpenNotifications?: () => void;
+  themeMode: ThemeMode;
+  onToggleTheme: () => void;
 }
 
 export function MuiNavbar({
@@ -50,13 +53,14 @@ export function MuiNavbar({
   onUserChange,
   onOpenCreateSession,
   onOpenCreateUser,
-  onOpenInspector,
   onOpenAuthModal,
   onLogout,
   isImpersonating,
   onExitImpersonation,
   unreadNotificationsCount = 0,
   onOpenNotifications,
+  themeMode,
+  onToggleTheme,
 }: MuiNavbarProps) {
   const getRoleColor = (role?: UserRole): 'primary' | 'secondary' | 'warning' | 'error' | 'default' => {
     switch (role) {
@@ -97,7 +101,7 @@ export function MuiNavbar({
       sx={{
         borderBottom: '1px solid',
         borderColor: 'divider',
-        backgroundColor: '#ffffff',
+        backgroundColor: 'background.paper',
       }}
     >
       <Toolbar sx={{ justifyContent: 'space-between', minHeight: { xs: 56, sm: 64 }, px: { xs: 1.5, sm: 2.5, md: 3 } }}>
@@ -134,7 +138,20 @@ export function MuiNavbar({
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.75, sm: 1.5 } }}>
           {/* User Status / Active Profile */}
           {currentUser ? (
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1 }, p: { xs: 0.4, sm: 0.6 }, pr: { xs: 0.8, sm: 1.2 }, pl: { xs: 0.6, sm: 1 }, borderRadius: 2, bgcolor: '#f1f5f9', border: '1px solid #e2e8f0' }}>
+            <Box
+              sx={(t) => ({
+                display: 'flex',
+                alignItems: 'center',
+                gap: { xs: 0.5, sm: 1 },
+                p: { xs: 0.4, sm: 0.6 },
+                pr: { xs: 0.8, sm: 1.2 },
+                pl: { xs: 0.6, sm: 1 },
+                borderRadius: 2,
+                bgcolor: t.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.05)' : '#f1f5f9',
+                border: '1px solid',
+                borderColor: 'divider',
+              })}
+            >
               <Avatar
                 src={currentUser.avatar || undefined}
                 alt={currentUser.fullName}
@@ -149,7 +166,7 @@ export function MuiNavbar({
                 {currentUser.fullName.charAt(0)}
               </Avatar>
               <Box sx={{ display: { xs: 'none', md: 'block' } }}>
-                <Typography variant="caption" sx={{ fontWeight: 700, display: 'block', lineHeight: 1.1, color: '#0f172a' }}>
+                <Typography variant="caption" sx={{ fontWeight: 700, display: 'block', lineHeight: 1.1, color: 'text.primary' }}>
                   {currentUser.fullName}
                 </Typography>
                 <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.68rem' }}>
@@ -267,18 +284,33 @@ export function MuiNavbar({
               <IconButton
                 size="small"
                 onClick={onOpenNotifications}
-                sx={{
+                sx={(t) => ({
                   width: { xs: 32, sm: 36 },
                   height: { xs: 32, sm: 36 },
                   border: '1px solid',
-                  borderColor: unreadNotificationsCount > 0 ? '#fca5a5' : '#cbd5e1',
-                  bgcolor: unreadNotificationsCount > 0 ? '#fef2f2' : '#ffffff',
+                  borderColor:
+                    unreadNotificationsCount > 0
+                      ? t.palette.mode === 'dark'
+                        ? 'rgba(248, 113, 113, 0.5)'
+                        : '#fca5a5'
+                      : 'divider',
+                  bgcolor:
+                    unreadNotificationsCount > 0
+                      ? t.palette.mode === 'dark'
+                        ? 'rgba(220, 38, 38, 0.16)'
+                        : '#fef2f2'
+                      : 'background.paper',
                   transition: 'all 0.2s ease',
                   '&:hover': {
-                    bgcolor: unreadNotificationsCount > 0 ? '#fee2e2' : '#f1f5f9',
+                    bgcolor:
+                      unreadNotificationsCount > 0
+                        ? t.palette.mode === 'dark'
+                          ? 'rgba(220, 38, 38, 0.25)'
+                          : '#fee2e2'
+                        : 'action.hover',
                     transform: 'scale(1.05)',
                   },
-                }}
+                })}
               >
                 <Badge
                   badgeContent={unreadNotificationsCount}
@@ -296,7 +328,7 @@ export function MuiNavbar({
                   <NotificationsIcon
                     sx={{
                       fontSize: { xs: 18, sm: 20 },
-                      color: unreadNotificationsCount > 0 ? '#dc2626' : '#64748b',
+                      color: unreadNotificationsCount > 0 ? 'error.main' : 'text.secondary',
                     }}
                   />
                 </Badge>
@@ -304,10 +336,31 @@ export function MuiNavbar({
             </Tooltip>
           )}
 
-          {/* API Inspector */}
-          <Tooltip title="View MongoDB Aggregation Pipelines & REST Specs">
-            <IconButton size="small" onClick={onOpenInspector} sx={{ border: '1px solid #e4e4e7', display: { xs: 'none', sm: 'inline-flex' } }}>
-              <CodeIcon fontSize="small" />
+          {/* Dark / Light Mode Toggle (Top-Right Corner) */}
+          <Tooltip title={themeMode === 'dark' ? 'Switch to Light Mode' : 'Enable Dark Mode'}>
+            <IconButton
+              size="small"
+              aria-label="Toggle dark mode"
+              onClick={onToggleTheme}
+              sx={{
+                width: { xs: 32, sm: 36 },
+                height: { xs: 32, sm: 36 },
+                border: '1px solid',
+                borderColor: 'divider',
+                bgcolor: 'background.paper',
+                color: themeMode === 'dark' ? '#fbbf24' : 'text.primary',
+                transition: 'all 0.2s ease',
+                '&:hover': {
+                  bgcolor: 'action.hover',
+                  transform: 'scale(1.05)',
+                },
+              }}
+            >
+              {themeMode === 'dark' ? (
+                <LightModeIcon sx={{ fontSize: { xs: 18, sm: 20 } }} />
+              ) : (
+                <DarkModeIcon sx={{ fontSize: { xs: 18, sm: 20 } }} />
+              )}
             </IconButton>
           </Tooltip>
         </Box>

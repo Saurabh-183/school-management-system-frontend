@@ -25,7 +25,7 @@ import {
   Security as SecurityIcon,
 } from '@mui/icons-material';
 
-import { theme } from '@/theme/theme';
+import { getAppTheme, ThemeMode } from '@/theme/theme';
 import { api, getStoredUser, getStoredToken, isCurrentlyImpersonating } from '@/lib/api';
 import {
   User,
@@ -50,7 +50,6 @@ import { MuiStudentTable } from '@/components/mui/MuiStudentTable';
 import { MuiCreateSessionDialog } from '@/components/mui/MuiCreateSessionDialog';
 import { MuiCreateUserDialog } from '@/components/mui/MuiCreateUserDialog';
 import { MuiAuthModal } from '@/components/mui/MuiAuthModal';
-import { ApiInspectorModal } from '@/components/inspector/ApiInspectorModal';
 import { AntiScreenshotProtection } from '@/components/security/AntiScreenshotProtection';
 import { MuiStudentStudyChatbot } from '@/components/chatbot/MuiStudentStudyChatbot';
 import { MuiNotificationDrawer } from '@/components/notifications/MuiNotificationDrawer';
@@ -87,16 +86,41 @@ function TrialBanner({ currentUser }: { currentUser: User }) {
 
   return (
     <Box
-      sx={{
-        bgcolor: timeLeft.isExpired ? '#fef2f2' : '#fffbeb',
-        borderBottom: `1px solid ${timeLeft.isExpired ? '#fecaca' : '#fde68a'}`,
+      sx={(t) => ({
+        bgcolor: timeLeft.isExpired
+          ? t.palette.mode === 'dark'
+            ? 'rgba(220, 38, 38, 0.14)'
+            : '#fef2f2'
+          : t.palette.mode === 'dark'
+            ? 'rgba(217, 119, 6, 0.14)'
+            : '#fffbeb',
+        borderBottom: '1px solid',
+        borderColor: timeLeft.isExpired
+          ? t.palette.mode === 'dark'
+            ? 'rgba(248, 113, 113, 0.35)'
+            : '#fecaca'
+          : t.palette.mode === 'dark'
+            ? 'rgba(251, 191, 36, 0.35)'
+            : '#fde68a',
         py: 1,
         px: 2,
         textAlign: 'center',
-      }}
+      })}
     >
       <Container maxWidth="lg" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1.5, flexWrap: 'wrap' }}>
-        <Typography variant="body2" sx={{ fontWeight: 700, color: timeLeft.isExpired ? '#991b1b' : '#92400e' }}>
+        <Typography
+          variant="body2"
+          sx={(t) => ({
+            fontWeight: 700,
+            color: timeLeft.isExpired
+              ? t.palette.mode === 'dark'
+                ? '#fca5a5'
+                : '#991b1b'
+              : t.palette.mode === 'dark'
+                ? '#fcd34d'
+                : '#92400e',
+          })}
+        >
           {timeLeft.isExpired ? '⚠️ 72-Hour Free Trial Expired' : '⏳ 72-Hour Student Evaluation Trial Active'}:
         </Typography>
         <Chip
@@ -109,7 +133,19 @@ function TrialBanner({ currentUser }: { currentUser: User }) {
           size="small"
           sx={{ fontWeight: 800, fontFamily: 'monospace' }}
         />
-        <Typography variant="caption" sx={{ color: timeLeft.isExpired ? '#b91c1c' : '#78350f', fontWeight: 500 }}>
+        <Typography
+          variant="caption"
+          sx={(t) => ({
+            color: timeLeft.isExpired
+              ? t.palette.mode === 'dark'
+                ? '#fecaca'
+                : '#b91c1c'
+              : t.palette.mode === 'dark'
+                ? '#fde68a'
+                : '#78350f',
+            fontWeight: 500,
+          })}
+        >
           {timeLeft.isExpired
             ? 'Evaluation period ended. Account scheduled for archival. Contact your school administrator to unlock permanent enrollment.'
             : 'You are on a temporary 72-hour student evaluation access. Contact administration to extend full access before expiry.'}
@@ -120,6 +156,32 @@ function TrialBanner({ currentUser }: { currentUser: User }) {
 }
 
 export default function Home() {
+  // Theme Mode (Light / Dark) with localStorage persistence
+  const [themeMode, setThemeMode] = useState<ThemeMode>('light');
+
+  useEffect(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('mentora_theme_mode') : null;
+    const initialMode: ThemeMode =
+      saved === 'dark' || saved === 'light'
+        ? saved
+        : typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+    setThemeMode(initialMode);
+    document.documentElement.setAttribute('data-theme', initialMode);
+  }, []);
+
+  const toggleThemeMode = useCallback(() => {
+    setThemeMode((prev) => {
+      const next: ThemeMode = prev === 'light' ? 'dark' : 'light';
+      localStorage.setItem('mentora_theme_mode', next);
+      document.documentElement.setAttribute('data-theme', next);
+      return next;
+    });
+  }, []);
+
+  const activeTheme = useMemo(() => getAppTheme(themeMode), [themeMode]);
+
   // Client hydration check
   const [isHydrating, setIsHydrating] = useState<boolean>(true);
 
@@ -165,7 +227,6 @@ export default function Home() {
   // Dialogs
   const [isCreateSessionOpen, setIsCreateSessionOpen] = useState(false);
   const [isCreateUserOpen, setIsCreateUserOpen] = useState(false);
-  const [isInspectorOpen, setIsInspectorOpen] = useState(false);
   const [preselectedTeacherId, setPreselectedTeacherId] = useState<string>('');
 
   // Notifications State
@@ -580,7 +641,7 @@ export default function Home() {
   // -------------------------------------------------------------
   if (isHydrating) {
     return (
-      <ThemeProvider theme={theme}>
+      <ThemeProvider theme={activeTheme}>
         <CssBaseline />
         <Box
           sx={{
@@ -589,7 +650,7 @@ export default function Home() {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            bgcolor: '#f8fafc',
+            bgcolor: 'background.default',
             gap: 2,
           }}
         >
@@ -608,7 +669,7 @@ export default function Home() {
           >
             <SchoolIcon sx={{ fontSize: 28 }} />
           </Box>
-          <Typography variant="h6" sx={{ fontWeight: 800, color: '#0f172a' }}>
+          <Typography variant="h6" sx={{ fontWeight: 800, color: 'text.primary' }}>
             Mentora Platform
           </Typography>
           <CircularProgress size={24} sx={{ color: 'primary.main' }} />
@@ -620,9 +681,13 @@ export default function Home() {
   // Not authenticated: Show ONLY the dedicated login & registration page
   if (!currentUser) {
     return (
-      <ThemeProvider theme={theme}>
+      <ThemeProvider theme={activeTheme}>
         <CssBaseline />
-        <MuiAuthScreen onAuthSuccess={handleAuthSuccess} />
+        <MuiAuthScreen
+          onAuthSuccess={handleAuthSuccess}
+          themeMode={themeMode}
+          onToggleTheme={toggleThemeMode}
+        />
         <Snackbar
           open={snackbar.open}
           autoHideDuration={4000}
@@ -645,7 +710,7 @@ export default function Home() {
 
   // Authenticated User: Render Full Application with DRM Content Protection
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={activeTheme}>
       <CssBaseline />
       <AntiScreenshotProtection currentUser={currentUser}>
         <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
@@ -716,13 +781,14 @@ export default function Home() {
               setIsCreateSessionOpen(true);
             }}
             onOpenCreateUser={() => setIsCreateUserOpen(true)}
-            onOpenInspector={() => setIsInspectorOpen(true)}
             onOpenAuthModal={() => setIsAuthModalOpen(true)}
             onLogout={handleLogout}
             isImpersonating={isImpersonating}
             onExitImpersonation={handleExitImpersonation}
             unreadNotificationsCount={unreadNotificationsCount}
             onOpenNotifications={() => setIsNotificationDrawerOpen(true)}
+            themeMode={themeMode}
+            onToggleTheme={toggleThemeMode}
           />
 
         {/* 72-Hour Student Trial Countdown Banner */}
@@ -926,11 +992,6 @@ export default function Home() {
           open={isCreateUserOpen}
           onClose={() => setIsCreateUserOpen(false)}
           onSubmit={handleCreateUser}
-        />
-
-        <ApiInspectorModal
-          isOpen={isInspectorOpen}
-          onClose={() => setIsInspectorOpen(false)}
         />
 
           {/* Feedback Snackbar */}

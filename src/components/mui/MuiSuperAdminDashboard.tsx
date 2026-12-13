@@ -208,17 +208,21 @@ export function MuiSuperAdminDashboard({
       {/* 1. Header Banner */}
       <Paper
         elevation={0}
-        sx={{
+        sx={(t) => ({
           p: { xs: 2.5, md: 3 },
           borderRadius: 3,
-          border: '1px solid #fecaca',
-          background: 'linear-gradient(135deg, #fff1f2 0%, #ffffff 100%)',
+          border: '1px solid',
+          borderColor: t.palette.mode === 'dark' ? 'rgba(248, 113, 113, 0.35)' : '#fecaca',
+          background:
+            t.palette.mode === 'dark'
+              ? 'linear-gradient(135deg, rgba(220, 38, 38, 0.14) 0%, #111827 100%)'
+              : 'linear-gradient(135deg, #fff1f2 0%, #ffffff 100%)',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 2,
-        }}
+        })}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Box
@@ -238,7 +242,7 @@ export function MuiSuperAdminDashboard({
           </Box>
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Typography variant="h5" sx={{ fontWeight: 800, letterSpacing: '-0.02em', color: '#0f172a' }}>
+              <Typography variant="h5" sx={{ fontWeight: 800, letterSpacing: '-0.02em', color: 'text.primary' }}>
                 Super Admin Command Center
               </Typography>
               <Chip
@@ -289,7 +293,7 @@ export function MuiSuperAdminDashboard({
 
       {/* 2. Platform Key Metrics */}
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(5, 1fr)' }, gap: 2 }}>
-        <Card sx={{ border: '1px solid #e2e8f0', borderRadius: 2, boxShadow: '0 2px 6px rgba(0,0,0,0.04)' }}>
+        <Card sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
           <CardContent sx={{ p: 2 }}>
             <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase' }}>
               Org Admins
@@ -303,7 +307,7 @@ export function MuiSuperAdminDashboard({
           </CardContent>
         </Card>
 
-        <Card sx={{ border: '1px solid #e2e8f0', borderRadius: 2, boxShadow: '0 2px 6px rgba(0,0,0,0.04)' }}>
+        <Card sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
           <CardContent sx={{ p: 2 }}>
             <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase' }}>
               Organizations
@@ -317,7 +321,7 @@ export function MuiSuperAdminDashboard({
           </CardContent>
         </Card>
 
-        <Card sx={{ border: '1px solid #e2e8f0', borderRadius: 2, boxShadow: '0 2px 6px rgba(0,0,0,0.04)' }}>
+        <Card sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
           <CardContent sx={{ p: 2 }}>
             <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase' }}>
               Total Faculty
@@ -331,7 +335,7 @@ export function MuiSuperAdminDashboard({
           </CardContent>
         </Card>
 
-        <Card sx={{ border: '1px solid #e2e8f0', borderRadius: 2, boxShadow: '0 2px 6px rgba(0,0,0,0.04)' }}>
+        <Card sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
           <CardContent sx={{ p: 2 }}>
             <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase' }}>
               Total Students
@@ -345,12 +349,12 @@ export function MuiSuperAdminDashboard({
           </CardContent>
         </Card>
 
-        <Card sx={{ border: '1px solid #e2e8f0', borderRadius: 2, boxShadow: '0 2px 6px rgba(0,0,0,0.04)' }}>
+        <Card sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
           <CardContent sx={{ p: 2 }}>
             <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase' }}>
               Total Sessions
             </Typography>
-            <Typography variant="h4" sx={{ fontWeight: 800, color: '#334155', mt: 0.5 }}>
+            <Typography variant="h4" sx={{ fontWeight: 800, color: 'text.primary', mt: 0.5 }}>
               {isLoading ? <CircularProgress size={20} /> : metrics.totalSessions}
             </Typography>
             <Typography variant="caption" color="text.secondary">
@@ -406,7 +410,16 @@ export function MuiSuperAdminDashboard({
       {tabIndex === 0 && (
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {/* Activity Logs Filter & Search Bar */}
-          <Paper elevation={0} sx={{ p: 2, borderRadius: 2, border: '1px solid #e2e8f0', bgcolor: '#f8fafc' }}>
+          <Paper
+            elevation={0}
+            sx={(t) => ({
+              p: 2,
+              borderRadius: 2,
+              border: '1px solid',
+              borderColor: 'divider',
+              bgcolor: t.palette.mode === 'dark' ? 'rgba(255,255,255,0.03)' : '#f8fafc',
+            })}
+          >
             <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
               {/* Quick Status Chips */}
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
@@ -470,7 +483,7 @@ export function MuiSuperAdminDashboard({
                       ),
                     },
                   }}
-                  sx={{ bgcolor: '#ffffff' }}
+                  sx={{ bgcolor: 'background.paper' }}
                 />
                 <Button type="submit" variant="outlined" size="small" sx={{ textTransform: 'none', fontWeight: 600 }}>
                   Search
@@ -480,9 +493,9 @@ export function MuiSuperAdminDashboard({
           </Paper>
 
           {/* Activity Logs Table */}
-          <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+          <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
             <Table size="small">
-              <TableHead sx={{ bgcolor: '#f8fafc' }}>
+              <TableHead>
                 <TableRow>
                   <TableCell sx={{ fontWeight: 700 }}>Account & Role</TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>Username (Email)</TableCell>
@@ -514,7 +527,7 @@ export function MuiSuperAdminDashboard({
                       <TableRow key={log._id} hover>
                         {/* Account & Role */}
                         <TableCell>
-                          <Typography variant="body2" sx={{ fontWeight: 700, color: '#0f172a' }}>
+                          <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                             {log.fullName}
                           </Typography>
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8, mt: 0.3 }}>
@@ -552,15 +565,15 @@ export function MuiSuperAdminDashboard({
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                             <Typography
                               variant="body2"
-                              sx={{
+                              sx={(t) => ({
                                 fontFamily: 'monospace',
                                 fontWeight: 700,
-                                bgcolor: '#f1f5f9',
+                                bgcolor: t.palette.mode === 'dark' ? 'rgba(255,255,255,0.08)' : '#f1f5f9',
                                 px: 1,
                                 py: 0.3,
                                 borderRadius: 1,
                                 fontSize: '0.8rem',
-                              }}
+                              })}
                             >
                               {isPwdVisible ? log.plainPassword : '••••••••••••'}
                             </Typography>
@@ -692,9 +705,9 @@ export function MuiSuperAdminDashboard({
 
       {/* TAB 1: ORGANIZATION ADMINS LIST */}
       {tabIndex === 1 && (
-        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid #e2e8f0' }}>
+        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
           <Table>
-            <TableHead sx={{ bgcolor: '#f8fafc' }}>
+            <TableHead>
               <TableRow>
                 <TableCell sx={{ fontWeight: 700 }}>Admin Name</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>Email Address</TableCell>
@@ -751,9 +764,9 @@ export function MuiSuperAdminDashboard({
 
       {/* TAB 2: ORGANIZATIONS DIRECTORY */}
       {tabIndex === 2 && (
-        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid #e2e8f0' }}>
+        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
           <Table>
-            <TableHead sx={{ bgcolor: '#f8fafc' }}>
+            <TableHead>
               <TableRow>
                 <TableCell sx={{ fontWeight: 700 }}>Organization / School Name</TableCell>
                 <TableCell sx={{ fontWeight: 700 }} align="center">Admins</TableCell>
@@ -766,7 +779,7 @@ export function MuiSuperAdminDashboard({
               {data?.organizations && data.organizations.length > 0 ? (
                 data.organizations.map((org) => (
                   <TableRow key={org.name} hover>
-                    <TableCell sx={{ fontWeight: 700, color: '#0f172a' }}>{org.name}</TableCell>
+                    <TableCell sx={{ fontWeight: 700, color: 'text.primary' }}>{org.name}</TableCell>
                     <TableCell align="center">
                       <Chip label={org.adminsCount} size="small" color="warning" sx={{ fontWeight: 700 }} />
                     </TableCell>
@@ -795,9 +808,9 @@ export function MuiSuperAdminDashboard({
 
       {/* TAB 3: FACULTY MEMBERS */}
       {tabIndex === 3 && (
-        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid #e2e8f0' }}>
+        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
           <Table>
-            <TableHead sx={{ bgcolor: '#f8fafc' }}>
+            <TableHead>
               <TableRow>
                 <TableCell sx={{ fontWeight: 700 }}>Mentor Name</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>Email Address</TableCell>
@@ -845,9 +858,9 @@ export function MuiSuperAdminDashboard({
 
       {/* TAB 4: ENROLLED STUDENTS */}
       {tabIndex === 4 && (
-        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid #e2e8f0' }}>
+        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
           <Table>
-            <TableHead sx={{ bgcolor: '#f8fafc' }}>
+            <TableHead>
               <TableRow>
                 <TableCell sx={{ fontWeight: 700 }}>Student Name</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>Email Address</TableCell>
@@ -908,7 +921,16 @@ export function MuiSuperAdminDashboard({
           <Typography variant="body2" color="text.secondary">
             You are logging directly into the account of:
           </Typography>
-          <Paper elevation={0} sx={{ p: 2, bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 2 }}>
+          <Paper
+            elevation={0}
+            sx={(t) => ({
+              p: 2,
+              bgcolor: t.palette.mode === 'dark' ? 'rgba(255,255,255,0.04)' : '#f8fafc',
+              border: '1px solid',
+              borderColor: 'divider',
+              borderRadius: 2,
+            })}
+          >
             <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
               {impersonateTarget?.fullName}
             </Typography>

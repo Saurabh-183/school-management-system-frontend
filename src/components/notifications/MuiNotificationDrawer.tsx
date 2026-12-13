@@ -148,7 +148,7 @@ export function MuiNotificationDrawer({
           sx: {
             width: { xs: '100vw', sm: 420 },
             maxWidth: '100vw',
-            bgcolor: '#f8fafc',
+            bgcolor: 'background.default',
             display: 'flex',
             flexDirection: 'column',
           },
@@ -159,8 +159,9 @@ export function MuiNotificationDrawer({
       <Box
         sx={{
           p: 2.5,
-          bgcolor: '#ffffff',
-          borderBottom: '1px solid #e2e8f0',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid',
+          borderColor: 'divider',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -183,7 +184,7 @@ export function MuiNotificationDrawer({
           </Box>
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 800, color: 'text.primary', lineHeight: 1.2 }}>
                 Notifications
               </Typography>
               {unreadCount > 0 && (
@@ -207,17 +208,18 @@ export function MuiNotificationDrawer({
 
       {/* Action Sub-Header */}
       <Box
-        sx={{
+        sx={(t) => ({
           px: 2.5,
           py: 1.2,
-          bgcolor: '#f1f5f9',
-          borderBottom: '1px solid #e2e8f0',
+          bgcolor: t.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.04)' : '#f1f5f9',
+          borderBottom: '1px solid',
+          borderColor: 'divider',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-        }}
+        })}
       >
-        <Typography variant="caption" sx={{ fontWeight: 600, color: '#475569' }}>
+        <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary' }}>
           {notifications.length} Total Alerts
         </Typography>
         {unreadCount > 0 && (
@@ -247,8 +249,8 @@ export function MuiNotificationDrawer({
           </Box>
         ) : notifications.length === 0 ? (
           <Box sx={{ textAlign: 'center', py: 10, px: 3 }}>
-            <NotificationsNoneIcon sx={{ fontSize: 54, color: '#cbd5e1', mb: 1.5 }} />
-            <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#334155' }}>
+            <NotificationsNoneIcon sx={{ fontSize: 54, color: 'text.disabled', mb: 1.5 }} />
+            <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
               No notifications yet
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.85rem', mt: 0.5 }}>
@@ -264,24 +266,29 @@ export function MuiNotificationDrawer({
                   key={notif._id}
                   elevation={0}
                   onClick={() => onNotificationClick(notif)}
-                  sx={{
+                  sx={(t) => ({
                     p: 1.8,
                     borderRadius: 2,
                     cursor: 'pointer',
-                    bgcolor: isUnread ? '#ffffff' : '#f8fafc',
+                    bgcolor: isUnread
+                      ? 'background.paper'
+                      : t.palette.mode === 'dark'
+                        ? 'rgba(255, 255, 255, 0.02)'
+                        : '#f8fafc',
                     border: '1px solid',
-                    borderColor: isUnread ? '#bfdbfe' : '#e2e8f0',
-                    borderLeft: isUnread ? '4px solid #2563eb' : '1px solid #e2e8f0',
+                    borderColor: isUnread ? 'primary.main' : 'divider',
+                    borderLeft: isUnread ? '4px solid' : '1px solid',
+                    borderLeftColor: isUnread ? 'primary.main' : 'divider',
                     boxShadow: isUnread ? '0 2px 6px rgba(37, 99, 235, 0.08)' : 'none',
                     transition: 'all 0.2s ease',
                     position: 'relative',
                     '&:hover': {
-                      bgcolor: '#ffffff',
+                      bgcolor: 'background.paper',
                       boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
                       borderColor: 'primary.main',
                       transform: 'translateY(-1px)',
                     },
-                  }}
+                  })}
                 >
                   <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
                     {getNotificationIcon(notif)}
@@ -291,7 +298,7 @@ export function MuiNotificationDrawer({
                           variant="subtitle2"
                           sx={{
                             fontWeight: isUnread ? 800 : 700,
-                            color: isUnread ? '#0f172a' : '#334155',
+                            color: isUnread ? 'text.primary' : 'text.secondary',
                             lineHeight: 1.3,
                             display: '-webkit-box',
                             WebkitLineClamp: 1,
@@ -311,7 +318,7 @@ export function MuiNotificationDrawer({
                       <Typography
                         variant="body2"
                         sx={{
-                          color: '#475569',
+                          color: 'text.secondary',
                           fontSize: '0.8125rem',
                           lineHeight: 1.45,
                           mb: 1,
@@ -355,7 +362,7 @@ export function MuiNotificationDrawer({
                       </Box>
 
                       {/* Deep-link action button */}
-                      <Box sx={{ mt: 1, pt: 1, borderTop: '1px dashed #e2e8f0', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
+                      <Box sx={{ mt: 1, pt: 1, borderTop: '1px dashed', borderColor: 'divider', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
                         <Typography
                           variant="caption"
                           sx={{
@@ -394,8 +401,9 @@ export function MuiNotificationDrawer({
       <Box
         sx={{
           p: 1.8,
-          bgcolor: '#ffffff',
-          borderTop: '1px solid #e2e8f0',
+          bgcolor: 'background.paper',
+          borderTop: '1px solid',
+          borderColor: 'divider',
           textAlign: 'center',
         }}
       >

@@ -16,6 +16,7 @@ import {
   InputAdornment,
   Container,
   Divider,
+  Tooltip,
 } from '@mui/material';
 import {
   Visibility,
@@ -26,16 +27,21 @@ import {
   HourglassTop as TrialIcon,
   CheckCircle as CheckIcon,
   Security as SecurityIcon,
+  DarkMode as DarkModeIcon,
+  LightMode as LightModeIcon,
 } from '@mui/icons-material';
 import { api } from '@/lib/api';
 import { User } from '@/lib/types';
 import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
+import { ThemeMode } from '@/theme/theme';
 
 interface MuiAuthScreenProps {
   onAuthSuccess: (user: User) => void;
+  themeMode: ThemeMode;
+  onToggleTheme: () => void;
 }
 
-export function MuiAuthScreen({ onAuthSuccess }: MuiAuthScreenProps) {
+export function MuiAuthScreen({ onAuthSuccess, themeMode, onToggleTheme }: MuiAuthScreenProps) {
   const [tabIndex, setTabIndex] = useState<number>(0); // 0: Sign In, 1: Student Trial Register
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -122,17 +128,44 @@ export function MuiAuthScreen({ onAuthSuccess }: MuiAuthScreenProps) {
 
   return (
     <Box
-      sx={{
+      sx={(t) => ({
         minHeight: '100vh',
-        bgcolor: '#f1f5f9',
+        bgcolor: t.palette.mode === 'dark' ? 'background.default' : '#f1f5f9',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
         py: { xs: 4, sm: 6 },
         px: 2,
-      }}
+        position: 'relative',
+      })}
     >
+      {/* Top-Right Dark Mode Toggle on Login Screen */}
+      <Tooltip title={themeMode === 'dark' ? 'Switch to Light Mode' : 'Enable Dark Mode'}>
+        <IconButton
+          aria-label="Toggle dark mode"
+          onClick={onToggleTheme}
+          sx={{
+            position: 'fixed',
+            top: 16,
+            right: 16,
+            zIndex: 10,
+            width: 40,
+            height: 40,
+            bgcolor: 'background.paper',
+            border: '1px solid',
+            borderColor: 'divider',
+            color: themeMode === 'dark' ? '#fbbf24' : 'text.primary',
+            boxShadow: 2,
+            '&:hover': {
+              bgcolor: 'action.hover',
+            },
+          }}
+        >
+          {themeMode === 'dark' ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
+        </IconButton>
+      </Tooltip>
+
       <Container maxWidth="sm">
         {/* Brand Header */}
         <Box sx={{ textAlign: 'center', mb: 3 }}>
@@ -152,7 +185,7 @@ export function MuiAuthScreen({ onAuthSuccess }: MuiAuthScreenProps) {
           >
             <SchoolIcon sx={{ fontSize: 30 }} />
           </Box>
-          <Typography variant="h5" sx={{ fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>
+          <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', letterSpacing: '-0.02em' }}>
             Mentora Learning & Management
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -165,12 +198,13 @@ export function MuiAuthScreen({ onAuthSuccess }: MuiAuthScreenProps) {
           sx={{
             borderRadius: 3,
             boxShadow: '0 12px 32px rgba(0, 0, 0, 0.08)',
-            border: '1px solid #e2e8f0',
+            border: '1px solid',
+            borderColor: 'divider',
             overflow: 'hidden',
           }}
         >
           {/* Tabs: Sign In vs Student Trial Registration */}
-          <Box sx={{ borderBottom: 1, borderColor: 'divider', px: 2.5, bgcolor: '#ffffff' }}>
+          <Box sx={{ borderBottom: 1, borderColor: 'divider', px: 2.5, bgcolor: 'background.paper' }}>
             <Tabs
               value={tabIndex}
               onChange={(_, val) => {

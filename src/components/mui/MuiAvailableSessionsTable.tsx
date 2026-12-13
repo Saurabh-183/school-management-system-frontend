@@ -184,7 +184,7 @@ export function MuiAvailableSessionsTable({
 
         {/* Refresh Button */}
         <Tooltip title="Refresh available slots">
-          <IconButton onClick={onRefresh} sx={{ border: '1px solid #e4e4e7', display: { xs: 'none', sm: 'inline-flex' } }}>
+          <IconButton onClick={onRefresh} sx={{ border: '1px solid', borderColor: 'divider', display: { xs: 'none', sm: 'inline-flex' } }}>
             <RefreshIcon fontSize="small" />
           </IconButton>
         </Tooltip>
@@ -279,12 +279,12 @@ export function MuiAvailableSessionsTable({
                         label={session.status}
                         size="small"
                         color="success"
-                        sx={{
-                          bgcolor: '#ecfdf5',
-                          color: '#047857',
+                        sx={(t) => ({
+                          bgcolor: t.palette.mode === 'dark' ? 'rgba(16, 185, 129, 0.16)' : '#ecfdf5',
+                          color: t.palette.mode === 'dark' ? '#34d399' : '#047857',
                           fontWeight: 600,
                           fontSize: '0.7rem',
-                        }}
+                        })}
                       />
                     </TableCell>
 

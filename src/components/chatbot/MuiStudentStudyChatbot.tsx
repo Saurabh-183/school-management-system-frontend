@@ -359,9 +359,10 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
             display: 'flex',
             flexDirection: 'column',
             zIndex: 1400,
-            border: '1px solid #cbd5e1',
+            border: '1px solid',
+            borderColor: 'divider',
             boxShadow: '0 20px 40px rgba(15, 23, 42, 0.25)',
-            bgcolor: '#ffffff',
+            bgcolor: 'background.paper',
           }}
         >
           {/* Header */}
@@ -422,9 +423,9 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
 
           {/* VIEW 1: CONVERSATION HISTORY */}
           {view === 'history' && (
-            <Box sx={{ flex: 1, p: 2, overflowY: 'auto', bgcolor: '#f8fafc' }}>
+            <Box sx={{ flex: 1, p: 2, overflowY: 'auto', bgcolor: 'background.default' }}>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
-                <Typography variant="caption" sx={{ fontWeight: 800, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                <Typography variant="caption" sx={{ fontWeight: 800, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                   Saved Conversations ({chatHistory.length})
                 </Typography>
                 <Button size="small" variant="text" onClick={startNewChat} sx={{ fontSize: '0.72rem', textTransform: 'none', fontWeight: 700 }}>
@@ -448,19 +449,24 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
                     <ListItem
                       key={session.id}
                       disablePadding
-                      sx={{
+                      sx={(t) => ({
                         mb: 1,
                         borderRadius: 2,
-                        bgcolor: session.id === currentSessionId ? '#e0f2fe' : '#ffffff',
+                        bgcolor:
+                          session.id === currentSessionId
+                            ? t.palette.mode === 'dark'
+                              ? 'rgba(56, 189, 248, 0.16)'
+                              : '#e0f2fe'
+                            : 'background.paper',
                         border: '1px solid',
-                        borderColor: session.id === currentSessionId ? '#0284c7' : '#e2e8f0',
+                        borderColor: session.id === currentSessionId ? 'info.main' : 'divider',
                         overflow: 'hidden',
-                      }}
+                      })}
                     >
                       <ListItemButton onClick={() => loadHistorySession(session)} sx={{ py: 1.2, px: 1.5 }}>
                         <ListItemText
                           primary={
-                            <Typography variant="body2" sx={{ fontWeight: 700, color: '#0f172a' }}>
+                            <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                               {session.title}
                             </Typography>
                           }
@@ -490,7 +496,7 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
           {view === 'chat' && (
             <>
               {/* Message Feed */}
-              <Box sx={{ flex: 1, p: 2, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 1.5, bgcolor: '#f8fafc' }}>
+              <Box sx={{ flex: 1, p: 2, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 1.5, bgcolor: 'background.default' }}>
                 {messages.map((msg) => (
                   <Box
                     key={msg.id}
@@ -503,39 +509,48 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
                     }}
                   >
                     <Box
-                      sx={{
+                      sx={(t) => ({
                         p: 1.8,
                         borderRadius: 2.5,
-                        bgcolor: msg.sender === 'user' ? 'primary.main' : '#ffffff',
-                        color: msg.sender === 'user' ? '#ffffff' : '#1e293b',
+                        bgcolor: msg.sender === 'user' ? 'primary.main' : 'background.paper',
+                        color: msg.sender === 'user' ? '#ffffff' : 'text.primary',
                         boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
-                        border: msg.sender === 'assistant' ? '1px solid #e2e8f0' : 'none',
+                        border: msg.sender === 'assistant' ? `1px solid ${t.palette.divider}` : 'none',
                         borderBottomRightRadius: msg.sender === 'user' ? 4 : 20,
                         borderBottomLeftRadius: msg.sender === 'assistant' ? 4 : 20,
-                      }}
+                      })}
                     >
                       <Typography
                         variant="body2"
-                        sx={{
+                        sx={(t) => ({
                           fontSize: '0.825rem',
                           lineHeight: 1.6,
                           whiteSpace: 'pre-wrap',
                           fontFamily: 'inherit',
                           '& h3': { fontSize: '0.9rem', fontWeight: 800, mt: 0, mb: 1 },
-                          '& code': { bgcolor: msg.sender === 'user' ? 'rgba(255,255,255,0.2)' : '#f1f5f9', px: 0.5, borderRadius: 0.5 },
-                        }}
+                          '& code': {
+                            bgcolor:
+                              msg.sender === 'user'
+                                ? 'rgba(255,255,255,0.2)'
+                                : t.palette.mode === 'dark'
+                                  ? 'rgba(255,255,255,0.08)'
+                                  : '#f1f5f9',
+                            px: 0.5,
+                            borderRadius: 0.5,
+                          },
+                        })}
                       >
                         {msg.text}
                       </Typography>
                     </Box>
-                    <Typography variant="caption" sx={{ color: '#94a3b8', fontSize: '0.65rem', mt: 0.3, px: 0.5 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.65rem', mt: 0.3, px: 0.5 }}>
                       {msg.timestamp}
                     </Typography>
                   </Box>
                 ))}
 
                 {isTyping && (
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, alignSelf: 'flex-start', p: 1.2, bgcolor: '#ffffff', borderRadius: 2, border: '1px solid #e2e8f0' }}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, alignSelf: 'flex-start', p: 1.2, bgcolor: 'background.paper', borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
                     <CircularProgress size={14} color="primary" />
                     <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
                       Mentora AI is formulating response...
@@ -547,8 +562,8 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
 
               {/* Subject Presets / Instant Options (Shown when chat is beginning) */}
               {messages.length <= 3 && (
-                <Box sx={{ p: 1.5, bgcolor: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#64748b', display: 'block', mb: 0.8, textTransform: 'uppercase', fontSize: '0.68rem' }}>
+                <Box sx={{ p: 1.5, bgcolor: 'background.paper', borderTop: '1px solid', borderColor: 'divider' }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', display: 'block', mb: 0.8, textTransform: 'uppercase', fontSize: '0.68rem' }}>
                     💡 Tap to ask instant subject doubts:
                   </Typography>
                   <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.8 }}>
@@ -558,13 +573,13 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
                         label={q.label}
                         size="small"
                         onClick={() => handleSendMessage(q.query)}
-                        sx={{
+                        sx={(t) => ({
                           fontSize: '0.72rem',
                           fontWeight: 600,
-                          bgcolor: '#f1f5f9',
+                          bgcolor: t.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : '#f1f5f9',
                           cursor: 'pointer',
-                          '&:hover': { bgcolor: '#e2e8f0' },
-                        }}
+                          '&:hover': { bgcolor: t.palette.mode === 'dark' ? 'rgba(255,255,255,0.12)' : '#e2e8f0' },
+                        })}
                       />
                     ))}
                   </Box>
@@ -580,8 +595,9 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
                 }}
                 sx={{
                   p: 1.5,
-                  bgcolor: '#ffffff',
-                  borderTop: '1px solid #e2e8f0',
+                  bgcolor: 'background.paper',
+                  borderTop: '1px solid',
+                  borderColor: 'divider',
                   display: 'flex',
                   alignItems: 'center',
                   gap: 1,
@@ -597,7 +613,7 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
                     '& .MuiOutlinedInput-root': {
                       borderRadius: 2.5,
                       fontSize: '0.825rem',
-                      bgcolor: '#f8fafc',
+                      bgcolor: 'background.default',
                     },
                   }}
                 />
@@ -605,13 +621,21 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
                   color="primary"
                   type="submit"
                   disabled={!inputMessage.trim()}
-                  sx={{
-                    bgcolor: inputMessage.trim() ? 'primary.main' : '#f1f5f9',
-                    color: inputMessage.trim() ? '#ffffff' : '#94a3b8',
+                  sx={(t) => ({
+                    bgcolor: inputMessage.trim()
+                      ? 'primary.main'
+                      : t.palette.mode === 'dark'
+                        ? 'rgba(255,255,255,0.08)'
+                        : '#f1f5f9',
+                    color: inputMessage.trim() ? '#ffffff' : 'text.disabled',
                     '&:hover': {
-                      bgcolor: inputMessage.trim() ? 'primary.dark' : '#f1f5f9',
+                      bgcolor: inputMessage.trim()
+                        ? 'primary.dark'
+                        : t.palette.mode === 'dark'
+                          ? 'rgba(255,255,255,0.12)'
+                          : '#f1f5f9',
                     },
-                  }}
+                  })}
                 >
                   <SendIcon fontSize="small" />
                 </IconButton>

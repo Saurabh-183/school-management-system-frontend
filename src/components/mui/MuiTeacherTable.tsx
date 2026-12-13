@@ -122,9 +122,9 @@ export function MuiTeacherTable({
         )}
       </Box>
 
-      <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid #e2e8f0', overflowX: 'auto' }}>
+      <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider', overflowX: 'auto' }}>
         <Table sx={{ minWidth: 650 }}>
-          <TableHead sx={{ bgcolor: '#f8fafc' }}>
+          <TableHead>
             <TableRow>
               <TableCell sx={{ fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>Mentor Name</TableCell>
               <TableCell sx={{ fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>Email</TableCell>

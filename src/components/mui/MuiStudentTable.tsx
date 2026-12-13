@@ -88,7 +88,7 @@ export function MuiStudentTable({
         <Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <SchoolIcon color="primary" />
-            <Typography variant="h6" sx={{ fontWeight: 800, color: '#0f172a' }}>
+            <Typography variant="h6" sx={{ fontWeight: 800, color: 'text.primary' }}>
               Enrolled Students Directory
             </Typography>
             <Chip
@@ -124,7 +124,7 @@ export function MuiStudentTable({
       </Box>
 
       {/* Search Input Bar */}
-      <Paper elevation={0} sx={{ p: 1.5, border: '1px solid #e2e8f0', borderRadius: 2 }}>
+      <Paper elevation={0} sx={{ p: 1.5, border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
         <TextField
           size="small"
           placeholder="Search students by name, email, phone, or class..."
@@ -151,30 +151,31 @@ export function MuiStudentTable({
         component={Paper}
         elevation={0}
         sx={{
-          border: '1px solid #e2e8f0',
+          border: '1px solid',
+          borderColor: 'divider',
           borderRadius: 2,
           overflow: 'hidden',
         }}
       >
         <Table>
-          <TableHead sx={{ bgcolor: '#f8fafc' }}>
+          <TableHead>
             <TableRow>
-              <TableCell sx={{ fontWeight: 800, color: '#475569', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <TableCell sx={{ fontWeight: 800, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                 STUDENT PROFILE
               </TableCell>
-              <TableCell sx={{ fontWeight: 800, color: '#475569', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <TableCell sx={{ fontWeight: 800, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                 CONTACT INFORMATION
               </TableCell>
-              <TableCell sx={{ fontWeight: 800, color: '#475569', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <TableCell sx={{ fontWeight: 800, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                 INSTITUTION / SCHOOL
               </TableCell>
-              <TableCell sx={{ fontWeight: 800, color: '#475569', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <TableCell sx={{ fontWeight: 800, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                 CLASS / GRADE
               </TableCell>
-              <TableCell sx={{ fontWeight: 800, color: '#475569', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <TableCell sx={{ fontWeight: 800, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                 STATUS
               </TableCell>
-              <TableCell sx={{ fontWeight: 800, color: '#475569', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <TableCell sx={{ fontWeight: 800, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                 ENROLLED DATE
               </TableCell>
             </TableRow>
@@ -226,7 +227,7 @@ export function MuiStudentTable({
                           {initials}
                         </Avatar>
                         <Box>
-                          <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#0f172a' }}>
+                          <Typography variant="subtitle2" sx={{ fontWeight: 800, color: 'text.primary' }}>
                             {student.fullName}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
@@ -240,9 +241,9 @@ export function MuiStudentTable({
                       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.25 }}>
                         <Typography
                           variant="caption"
-                          sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: '#334155' }}
+                          sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: 'text.secondary' }}
                         >
-                          <EmailIcon sx={{ fontSize: 13, color: '#94a3b8' }} /> {student.email}
+                          <EmailIcon sx={{ fontSize: 13, color: 'text.disabled' }} /> {student.email}
                         </Typography>
                         {student.phone && (
                           <Typography

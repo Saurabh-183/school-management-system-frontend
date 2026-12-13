@@ -99,7 +99,12 @@ export function MuiAdminDashboard({
           <Chip
             label="AVAILABLE"
             size="small"
-            sx={{ bgcolor: '#ecfdf5', color: '#047857', fontWeight: 700, fontSize: '0.68rem' }}
+            sx={(t) => ({
+              bgcolor: t.palette.mode === 'dark' ? 'rgba(16, 185, 129, 0.16)' : '#ecfdf5',
+              color: t.palette.mode === 'dark' ? '#34d399' : '#047857',
+              fontWeight: 700,
+              fontSize: '0.68rem',
+            })}
           />
         );
       case 'BOOKED':
@@ -107,7 +112,12 @@ export function MuiAdminDashboard({
           <Chip
             label="BOOKED"
             size="small"
-            sx={{ bgcolor: '#e0f2fe', color: '#0369a1', fontWeight: 700, fontSize: '0.68rem' }}
+            sx={(t) => ({
+              bgcolor: t.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.16)' : '#e0f2fe',
+              color: t.palette.mode === 'dark' ? '#38bdf8' : '#0369a1',
+              fontWeight: 700,
+              fontSize: '0.68rem',
+            })}
           />
         );
       case 'COMPLETED':
@@ -115,7 +125,12 @@ export function MuiAdminDashboard({
           <Chip
             label="COMPLETED"
             size="small"
-            sx={{ bgcolor: '#f4f4f5', color: '#52525b', fontWeight: 700, fontSize: '0.68rem' }}
+            sx={(t) => ({
+              bgcolor: t.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : '#f4f4f5',
+              color: t.palette.mode === 'dark' ? '#cbd5e1' : '#52525b',
+              fontWeight: 700,
+              fontSize: '0.68rem',
+            })}
           />
         );
       default:
@@ -128,18 +143,21 @@ export function MuiAdminDashboard({
       {/* 1. Header Banner */}
       <Paper
         elevation={0}
-        sx={{
+        sx={(t) => ({
           p: { xs: 2.5, md: 3 },
           borderRadius: 3,
           border: '1px solid',
           borderColor: 'divider',
-          background: 'linear-gradient(135deg, #fffbeb 0%, #ffffff 100%)',
+          background:
+            t.palette.mode === 'dark'
+              ? 'linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, #111827 100%)'
+              : 'linear-gradient(135deg, #fffbeb 0%, #ffffff 100%)',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 2,
-        }}
+        })}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Avatar
@@ -175,7 +193,7 @@ export function MuiAdminDashboard({
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
           <Tooltip title="Refresh Platform Metrics">
-            <IconButton onClick={onRefresh} sx={{ border: '1px solid #e4e4e7' }}>
+            <IconButton onClick={onRefresh} sx={{ border: '1px solid', borderColor: 'divider' }}>
               <RefreshIcon fontSize="small" />
             </IconButton>
           </Tooltip>
@@ -204,12 +222,12 @@ export function MuiAdminDashboard({
 
       {/* 2. KPI Metric Stat Cards */}
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(5, 1fr)' }, gap: 2 }}>
-        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: '#ffffff' }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: 'background.paper' }}>
           <CardContent sx={{ p: 2 }}>
             <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>
               Total Accounts
             </Typography>
-            <Typography variant="h4" sx={{ fontWeight: 800, color: 'warning.dark', my: 0.5 }}>
+            <Typography variant="h4" sx={{ fontWeight: 800, color: 'warning.main', my: 0.5 }}>
               {metrics.totalUsers}
             </Typography>
             <Typography variant="caption" color="text.secondary">
@@ -218,7 +236,7 @@ export function MuiAdminDashboard({
           </CardContent>
         </Card>
 
-        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: '#ffffff' }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: 'background.paper' }}>
           <CardContent sx={{ p: 2 }}>
             <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>
               Teachers in Directory
@@ -232,12 +250,12 @@ export function MuiAdminDashboard({
           </CardContent>
         </Card>
 
-        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: '#ffffff' }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: 'background.paper' }}>
           <CardContent sx={{ p: 2 }}>
             <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>
               Open Available Slots
             </Typography>
-            <Typography variant="h4" sx={{ fontWeight: 800, color: '#047857', my: 0.5 }}>
+            <Typography variant="h4" sx={(t) => ({ fontWeight: 800, color: t.palette.mode === 'dark' ? '#34d399' : '#047857', my: 0.5 })}>
               {metrics.availableSessions}
             </Typography>
             <Typography variant="caption" color="text.secondary">
@@ -246,12 +264,12 @@ export function MuiAdminDashboard({
           </CardContent>
         </Card>
 
-        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: '#ffffff' }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: 'background.paper' }}>
           <CardContent sx={{ p: 2 }}>
             <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>
               Active Bookings
             </Typography>
-            <Typography variant="h4" sx={{ fontWeight: 800, color: '#0369a1', my: 0.5 }}>
+            <Typography variant="h4" sx={(t) => ({ fontWeight: 800, color: t.palette.mode === 'dark' ? '#38bdf8' : '#0369a1', my: 0.5 })}>
               {metrics.bookedSessions}
             </Typography>
             <Typography variant="caption" color="text.secondary">
@@ -260,7 +278,7 @@ export function MuiAdminDashboard({
           </CardContent>
         </Card>
 
-        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: '#ffffff' }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: 'background.paper' }}>
           <CardContent sx={{ p: 2 }}>
             <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>
               Completed Classes
@@ -277,7 +295,14 @@ export function MuiAdminDashboard({
 
       {/* 3. Tabbed Tables Section */}
       <Paper elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 3, overflow: 'hidden' }}>
-        <Box sx={{ borderBottom: 1, borderColor: 'divider', bgcolor: '#fbfbfb', px: 2 }}>
+        <Box
+          sx={(t) => ({
+            borderBottom: 1,
+            borderColor: 'divider',
+            bgcolor: t.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.02)' : '#fbfbfb',
+            px: 2,
+          })}
+        >
           <Tabs
             value={tabIndex}
             onChange={(_, val) => setTabIndex(val)}
