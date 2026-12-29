@@ -11,45 +11,45 @@ export function getAppTheme(mode: ThemeMode) {
     palette: {
       mode,
       primary: {
-        main: isDark ? '#6366f1' : '#18181b',
-        light: isDark ? '#818cf8' : '#27272a',
-        dark: isDark ? '#4f46e5' : '#09090b',
-        contrastText: '#ffffff',
+        main: isDark ? '#60a5fa' : '#2563eb',
+        light: isDark ? '#93c5fd' : '#3b82f6',
+        dark: isDark ? '#3b82f6' : '#1d4ed8',
+        contrastText: isDark ? '#0f172a' : '#ffffff',
       },
       secondary: {
-        main: isDark ? '#8b5cf6' : '#4f46e5',
+        main: isDark ? '#94a3b8' : '#475569',
       },
       background: {
-        default: isDark ? '#09090b' : '#fafafa',
-        paper: isDark ? '#111827' : '#ffffff',
+        default: isDark ? '#14161a' : '#f8fafc',
+        paper: isDark ? '#1b1e24' : '#ffffff',
       },
       success: {
-        main: isDark ? '#10b981' : '#059669',
-        light: isDark ? '#064e3b' : '#d1fae5',
+        main: isDark ? '#34d399' : '#059669',
+        light: isDark ? '#064e3b' : '#ecfdf5',
       },
       info: {
-        main: isDark ? '#38bdf8' : '#0284c7',
-        light: isDark ? '#0c4a6e' : '#e0f2fe',
+        main: isDark ? '#60a5fa' : '#0284c7',
+        light: isDark ? '#1e3a5f' : '#e0f2fe',
       },
       warning: {
-        main: isDark ? '#f59e0b' : '#d97706',
-        light: isDark ? '#451a03' : '#fef3c7',
+        main: isDark ? '#fbbf24' : '#d97706',
+        light: isDark ? '#451a03' : '#fffbeb',
       },
       error: {
         main: isDark ? '#f87171' : '#dc2626',
-        light: isDark ? '#450a0a' : '#fee2e2',
+        light: isDark ? '#450a0a' : '#fef2f2',
       },
       text: {
-        primary: isDark ? '#f8fafc' : '#09090b',
-        secondary: isDark ? '#94a3b8' : '#71717a',
+        primary: isDark ? '#e5e7eb' : '#111827',
+        secondary: isDark ? '#9ca3af' : '#6b7280',
       },
-      divider: isDark ? 'rgba(148, 163, 184, 0.16)' : '#e4e4e7',
+      divider: isDark ? 'rgba(255, 255, 255, 0.08)' : '#e5e7eb',
     },
     typography: {
       fontFamily: 'inherit',
       button: {
         textTransform: 'none',
-        fontWeight: 600,
+        fontWeight: 500,
       },
     },
     shape: {
@@ -61,9 +61,18 @@ export function getAppTheme(mode: ThemeMode) {
           root: {
             borderRadius: 8,
             boxShadow: 'none',
+            fontWeight: 500,
             '&:hover': {
               boxShadow: 'none',
             },
+          },
+        },
+      },
+      MuiChip: {
+        styleOverrides: {
+          root: {
+            borderRadius: 6,
+            fontWeight: 500,
           },
         },
       },
@@ -71,11 +80,9 @@ export function getAppTheme(mode: ThemeMode) {
         styleOverrides: {
           root: {
             backgroundImage: 'none',
-            borderRadius: 12,
-            border: isDark ? '1px solid rgba(148, 163, 184, 0.16)' : '1px solid #e4e4e7',
-            boxShadow: isDark
-              ? '0 4px 16px rgba(0, 0, 0, 0.35)'
-              : '0 1px 3px 0 rgba(0, 0, 0, 0.05)',
+            borderRadius: 10,
+            border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #e5e7eb',
+            boxShadow: isDark ? 'none' : '0 1px 2px rgba(15, 23, 42, 0.04)',
           },
         },
       },
@@ -86,22 +93,23 @@ export function getAppTheme(mode: ThemeMode) {
             borderTop: 'none',
             borderLeft: 'none',
             borderRight: 'none',
+            boxShadow: 'none',
           },
         },
       },
       MuiTableCell: {
         styleOverrides: {
           head: {
-            backgroundColor: isDark ? '#0f172a' : '#f4f4f5',
-            color: isDark ? '#cbd5e1' : '#52525b',
+            backgroundColor: isDark ? '#16191f' : '#f9fafb',
+            color: isDark ? '#9ca3af' : '#6b7280',
             fontWeight: 600,
             fontSize: '0.75rem',
             textTransform: 'uppercase',
-            letterSpacing: '0.05em',
+            letterSpacing: '0.04em',
           },
           body: {
-            fontSize: '0.8125rem',
-            color: isDark ? '#e2e8f0' : '#18181b',
+            fontSize: '0.84rem',
+            color: isDark ? '#e5e7eb' : '#1f2937',
           },
         },
       },

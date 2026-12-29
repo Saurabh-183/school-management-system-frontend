@@ -1,12 +1,12 @@
 :root {
   --background: #f8fafc;
-  --foreground: #09090b;
+  --foreground: #111827;
   color-scheme: light;
 }
 
 html[data-theme='dark'] {
-  --background: #09090b;
-  --foreground: #f8fafc;
+  --background: #14161a;
+  --foreground: #e5e7eb;
   color-scheme: dark;
 }
 
