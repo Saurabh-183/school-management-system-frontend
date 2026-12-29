@@ -123,7 +123,7 @@ export function MuiAvailableSessionsTable({
         {/* MUI Date Calendar Selector */}
         <LocalizationProvider dateAdapter={AdapterDayjs}>
           <DatePicker
-            label="Session Date (MUI Calendar)"
+            label="Session Date"
             value={selectedDate ? dayjs(selectedDate) : null}
             onChange={(newVal) => {
               if (newVal && newVal.isValid()) {
@@ -200,7 +200,7 @@ export function MuiAvailableSessionsTable({
               <TableCell sx={{ whiteSpace: 'nowrap', fontWeight: 700 }}>Time Window (UTC)</TableCell>
               <TableCell sx={{ whiteSpace: 'nowrap', fontWeight: 700 }}>Duration</TableCell>
               <TableCell sx={{ whiteSpace: 'nowrap', fontWeight: 700 }}>Status</TableCell>
-              <TableCell align="right" sx={{ whiteSpace: 'nowrap', fontWeight: 700 }}>Action (API 4)</TableCell>
+              <TableCell align="right" sx={{ whiteSpace: 'nowrap', fontWeight: 700 }}>Action</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -290,14 +290,14 @@ export function MuiAvailableSessionsTable({
 
                     {/* Actions: Notes & Booking */}
                     <TableCell align="right">
-                      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 1 }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 1, whiteSpace: 'nowrap' }}>
                         <Button
                           variant="outlined"
                           size="small"
                           color="secondary"
                           startIcon={<MenuBookIcon fontSize="small" />}
                           onClick={() => setSelectedSessionForResources(session)}
-                          sx={{ fontSize: '0.72rem', py: 0.6, fontWeight: 700, textTransform: 'none', borderRadius: 1.5 }}
+                          sx={{ fontSize: '0.72rem', py: 0.6, fontWeight: 600, textTransform: 'none', borderRadius: 1.5, whiteSpace: 'nowrap' }}
                         >
                           Notes & Lectures
                         </Button>

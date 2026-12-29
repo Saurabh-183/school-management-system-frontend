@@ -418,7 +418,7 @@ export function MuiLearningResourcesDialog({
             <Chip
               label={specialization}
               size="small"
-              sx={{ bgcolor: 'primary.main', color: '#ffffff', fontWeight: 700, fontSize: '0.7rem' }}
+              sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', fontWeight: 700, fontSize: '0.7rem' }}
             />
           </Box>
           <Typography variant="caption" sx={{ color: '#94a3b8', display: 'flex', alignItems: 'center', gap: 1.5, mt: 0.5 }}>
@@ -433,7 +433,7 @@ export function MuiLearningResourcesDialog({
       </DialogTitle>
 
       {/* Navigation Tabs */}
-      <Box sx={{ borderBottom: 1, borderColor: 'divider', bgcolor: '#f8fafc' }}>
+      <Box sx={(t) => ({ borderBottom: 1, borderColor: 'divider', bgcolor: t.palette.mode === 'dark' ? 'rgba(255,255,255,0.02)' : '#f8fafc' })}>
         <Tabs
           value={tabIndex}
           onChange={(_, val) => {
@@ -521,12 +521,13 @@ export function MuiLearningResourcesDialog({
                   sx={{
                     p: 2.5,
                     borderRadius: 2,
-                    border: '1px solid #e2e8f0',
-                    bgcolor: '#ffffff',
+                    border: '1px solid',
+                    borderColor: 'divider',
+                    bgcolor: 'background.paper',
                   }}
                 >
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#0f172a' }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
                       📝 {note.title}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -539,7 +540,7 @@ export function MuiLearningResourcesDialog({
                   <Typography
                     variant="body2"
                     sx={{
-                      color: '#334155',
+                      color: 'text.secondary',
                       whiteSpace: 'pre-wrap',
                       lineHeight: 1.6,
                       fontFamily: 'inherit',
@@ -647,7 +648,7 @@ export function MuiLearningResourcesDialog({
                 )}
 
                 {/* Playlist of available video lectures */}
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: '#334155' }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: 'text.primary' }}>
                   Recorded Class Playlist ({videos.length} Lectures)
                 </Typography>
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
@@ -656,24 +657,29 @@ export function MuiLearningResourcesDialog({
                       key={idx}
                       elevation={0}
                       onClick={() => setSelectedVideo(vid)}
-                      sx={{
+                      sx={(t) => ({
                         p: 1.5,
                         borderRadius: 2,
                         border: '1px solid',
-                        borderColor: selectedVideo?.videoUrl === vid.videoUrl ? 'primary.main' : '#e2e8f0',
-                        bgcolor: selectedVideo?.videoUrl === vid.videoUrl ? '#eff6ff' : '#ffffff',
+                        borderColor: selectedVideo?.videoUrl === vid.videoUrl ? 'primary.main' : 'divider',
+                        bgcolor:
+                          selectedVideo?.videoUrl === vid.videoUrl
+                            ? t.palette.mode === 'dark'
+                              ? 'rgba(96, 165, 250, 0.12)'
+                              : '#eff6ff'
+                            : 'background.paper',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease',
-                        '&:hover': { bgcolor: '#f1f5f9' },
-                      }}
+                        '&:hover': { bgcolor: 'action.hover' },
+                      })}
                     >
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                         <PlayIcon color={selectedVideo?.videoUrl === vid.videoUrl ? 'primary' : 'action'} />
                         <Box>
-                          <Typography variant="body2" sx={{ fontWeight: 700, color: '#0f172a' }}>
+                          <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                             {vid.title}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
@@ -715,14 +721,15 @@ export function MuiLearningResourcesDialog({
                       mb: 3,
                       p: 2,
                       borderRadius: 2,
-                      border: '1px solid #e2e8f0',
-                      bgcolor: '#f8fafc',
+                      border: '1px solid',
+                      borderColor: 'divider',
+                      bgcolor: 'background.default',
                     }}
                   >
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5, flexWrap: 'wrap', gap: 1 }}>
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                         <DocumentIcon color="primary" />
-                        <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#0f172a' }}>
+                        <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
                           📑 In-App Document Viewer: {selectedDoc.title}
                         </Typography>
                       </Box>
@@ -791,14 +798,15 @@ export function MuiLearningResourcesDialog({
                         elevation={0}
                         sx={{
                           p: 2.5,
-                          border: '1px solid #cbd5e1',
+                          border: '1px solid',
+                          borderColor: 'divider',
                           borderRadius: 2,
-                          bgcolor: '#ffffff',
+                          bgcolor: 'background.paper',
                           maxHeight: 440,
                           overflowY: 'auto',
                         }}
                       >
-                        <Typography variant="h6" sx={{ fontWeight: 800, color: '#1e293b', mb: 1, display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <Typography variant="h6" sx={{ fontWeight: 800, color: 'text.primary', mb: 1, display: 'flex', alignItems: 'center', gap: 1 }}>
                           ⚡ Dynamic Programming Formula & State Recurrence Cheatsheet
                         </Typography>
                         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
@@ -807,66 +815,66 @@ export function MuiLearningResourcesDialog({
 
                         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                           {/* 0/1 Knapsack */}
-                          <Card variant="outlined" sx={{ borderRadius: 2, bgcolor: '#f8fafc' }}>
+                          <Card variant="outlined" sx={{ borderRadius: 2, bgcolor: 'background.default' }}>
                             <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                               <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#0284c7' }}>
                                 1. 0/1 Knapsack Problem (Bounded)
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#475569', display: 'block', mt: 0.5 }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
                                 Recurrence Relation:
                               </Typography>
                               <Box sx={{ p: 1.5, bgcolor: '#0f172a', color: '#38bdf8', borderRadius: 1.5, fontFamily: 'monospace', fontSize: '0.82rem', mt: 0.5 }}>
                                 DP[i][w] = max(DP[i-1][w], DP[i-1][w - wt[i-1]] + val[i-1]) &nbsp; (if w &gt;= wt[i-1])
                               </Box>
-                              <Typography variant="caption" sx={{ color: '#64748b', mt: 1, display: 'block' }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', mt: 1, display: 'block' }}>
                                 Time Complexity: O(N × W) • Space Complexity: O(W) (with 1D array space optimization)
                               </Typography>
                             </CardContent>
                           </Card>
 
                           {/* Longest Common Subsequence */}
-                          <Card variant="outlined" sx={{ borderRadius: 2, bgcolor: '#f8fafc' }}>
+                          <Card variant="outlined" sx={{ borderRadius: 2, bgcolor: 'background.default' }}>
                             <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                               <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#7c3aed' }}>
                                 2. Longest Common Subsequence (LCS)
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#475569', display: 'block', mt: 0.5 }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
                                 Recurrence Relation:
                               </Typography>
                               <Box sx={{ p: 1.5, bgcolor: '#0f172a', color: '#a78bfa', borderRadius: 1.5, fontFamily: 'monospace', fontSize: '0.82rem', mt: 0.5 }}>
                                 DP[i][j] = (s1[i-1] == s2[j-1]) ? 1 + DP[i-1][j-1] : max(DP[i-1][j], DP[i][j-1])
                               </Box>
-                              <Typography variant="caption" sx={{ color: '#64748b', mt: 1, display: 'block' }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', mt: 1, display: 'block' }}>
                                 Time Complexity: O(N × M) • Space Complexity: O(M)
                               </Typography>
                             </CardContent>
                           </Card>
 
                           {/* Coin Change */}
-                          <Card variant="outlined" sx={{ borderRadius: 2, bgcolor: '#f8fafc' }}>
+                          <Card variant="outlined" sx={{ borderRadius: 2, bgcolor: 'background.default' }}>
                             <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                               <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#059669' }}>
                                 3. Coin Change (Unbounded Knapsack)
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#475569', display: 'block', mt: 0.5 }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
                                 Minimum Coins Required:
                               </Typography>
                               <Box sx={{ p: 1.5, bgcolor: '#0f172a', color: '#34d399', borderRadius: 1.5, fontFamily: 'monospace', fontSize: '0.82rem', mt: 0.5 }}>
                                 DP[a] = min(DP[a], 1 + DP[a - coin]) &nbsp; for each coin &lt;= a
                               </Box>
-                              <Typography variant="caption" sx={{ color: '#64748b', mt: 1, display: 'block' }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', mt: 1, display: 'block' }}>
                                 Base Case: DP[0] = 0; initialize all other states to Infinity.
                               </Typography>
                             </CardContent>
                           </Card>
 
                           {/* Matrix Chain Multiplication */}
-                          <Card variant="outlined" sx={{ borderRadius: 2, bgcolor: '#f8fafc' }}>
+                          <Card variant="outlined" sx={{ borderRadius: 2, bgcolor: 'background.default' }}>
                             <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                               <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#d97706' }}>
                                 4. Matrix Chain Multiplication (MCM Partition)
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#475569', display: 'block', mt: 0.5 }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
                                 Optimal Parenthesization Recurrence:
                               </Typography>
                               <Box sx={{ p: 1.5, bgcolor: '#0f172a', color: '#fbbf24', borderRadius: 1.5, fontFamily: 'monospace', fontSize: '0.82rem', mt: 0.5 }}>
@@ -881,7 +889,7 @@ export function MuiLearningResourcesDialog({
                 )}
 
                 {/* Document List */}
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: '#334155' }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: 'text.primary' }}>
                   Available Reference Documents & Slides ({documents.length})
                 </Typography>
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
@@ -890,24 +898,29 @@ export function MuiLearningResourcesDialog({
                       key={idx}
                       elevation={0}
                       onClick={() => setSelectedDoc(doc)}
-                      sx={{
+                      sx={(t) => ({
                         p: 1.5,
                         borderRadius: 2,
                         border: '1px solid',
-                        borderColor: selectedDoc?.fileUrl === doc.fileUrl ? 'primary.main' : '#e2e8f0',
-                        bgcolor: selectedDoc?.fileUrl === doc.fileUrl ? '#eff6ff' : '#ffffff',
+                        borderColor: selectedDoc?.fileUrl === doc.fileUrl ? 'primary.main' : 'divider',
+                        bgcolor:
+                          selectedDoc?.fileUrl === doc.fileUrl
+                            ? t.palette.mode === 'dark'
+                              ? 'rgba(96, 165, 250, 0.12)'
+                              : '#eff6ff'
+                            : 'background.paper',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease',
-                        '&:hover': { bgcolor: '#f1f5f9' },
-                      }}
+                        '&:hover': { bgcolor: 'action.hover' },
+                      })}
                     >
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                         <DocumentIcon color="action" />
                         <Box>
-                          <Typography variant="body2" sx={{ fontWeight: 700, color: '#0f172a' }}>
+                          <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                             {doc.title}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
@@ -1058,7 +1071,7 @@ export function MuiLearningResourcesDialog({
                       }}
                     >
                       <VideoIcon sx={{ fontSize: 48, color: '#94a3b8', mb: 1 }} />
-                      <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#1e293b' }}>
+                      <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
                         Drag & drop video lecture here, or browse files
                       </Typography>
                       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
@@ -1175,7 +1188,7 @@ export function MuiLearningResourcesDialog({
                       }}
                     >
                       <DocumentIcon sx={{ fontSize: 48, color: '#94a3b8', mb: 1 }} />
-                      <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#1e293b' }}>
+                      <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
                         Drag & drop subject document here, or browse files
                       </Typography>
                       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
@@ -1238,7 +1251,7 @@ export function MuiLearningResourcesDialog({
         )}
       </DialogContent>
 
-      <DialogActions sx={{ p: 2, bgcolor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
+      <DialogActions sx={{ p: 2, bgcolor: 'background.default', borderTop: '1px solid', borderColor: 'divider' }}>
         <Button onClick={onClose} variant="contained" color="inherit" sx={{ fontWeight: 600 }}>
           Close Portal
         </Button>

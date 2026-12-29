@@ -154,28 +154,28 @@ export function MuiStudentTable({
           border: '1px solid',
           borderColor: 'divider',
           borderRadius: 2,
-          overflow: 'hidden',
+          overflowX: 'auto',
         }}
       >
-        <Table>
+        <Table sx={{ minWidth: 720 }}>
           <TableHead>
             <TableRow>
-              <TableCell sx={{ fontWeight: 800, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <TableCell sx={{ fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                 STUDENT PROFILE
               </TableCell>
-              <TableCell sx={{ fontWeight: 800, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <TableCell sx={{ fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                 CONTACT INFORMATION
               </TableCell>
-              <TableCell sx={{ fontWeight: 800, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <TableCell sx={{ fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                 INSTITUTION / SCHOOL
               </TableCell>
-              <TableCell sx={{ fontWeight: 800, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <TableCell sx={{ fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                 CLASS / GRADE
               </TableCell>
-              <TableCell sx={{ fontWeight: 800, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <TableCell sx={{ fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                 STATUS
               </TableCell>
-              <TableCell sx={{ fontWeight: 800, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              <TableCell sx={{ fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                 ENROLLED DATE
               </TableCell>
             </TableRow>
@@ -248,16 +248,16 @@ export function MuiStudentTable({
                         {student.phone && (
                           <Typography
                             variant="caption"
-                            sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: '#64748b' }}
+                            sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: 'text.secondary', whiteSpace: 'nowrap' }}
                           >
-                            <PhoneIcon sx={{ fontSize: 13, color: '#94a3b8' }} /> {student.phone}
+                            <PhoneIcon sx={{ fontSize: 13, color: 'text.disabled' }} /> {student.phone}
                           </Typography>
                         )}
                       </Box>
                     </TableCell>
 
                     <TableCell>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#1e293b' }}>
+                      <Typography variant="body2" sx={{ fontWeight: 500, color: 'text.primary' }}>
                         {student.organization || 'General Institution'}
                       </Typography>
                     </TableCell>

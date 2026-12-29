@@ -28,6 +28,7 @@ import {
   IconButton,
   Tooltip,
   InputAdornment,
+  Avatar,
 } from '@mui/material';
 import {
   SupervisorAccount as AdminIcon,
@@ -205,82 +206,77 @@ export function MuiSuperAdminDashboard({
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-      {/* 1. Header Banner */}
+      {/* 1. Header */}
       <Paper
         elevation={0}
-        sx={(t) => ({
-          p: { xs: 2.5, md: 3 },
-          borderRadius: 3,
+        sx={{
+          p: { xs: 2, md: 2.5 },
+          borderRadius: 2.5,
           border: '1px solid',
-          borderColor: t.palette.mode === 'dark' ? 'rgba(248, 113, 113, 0.35)' : '#fecaca',
-          background:
-            t.palette.mode === 'dark'
-              ? 'linear-gradient(135deg, rgba(220, 38, 38, 0.14) 0%, #111827 100%)'
-              : 'linear-gradient(135deg, #fff1f2 0%, #ffffff 100%)',
+          borderColor: 'divider',
+          bgcolor: 'background.paper',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 2,
-        })}
+        }}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-          <Box
-            sx={{
-              width: 52,
-              height: 52,
-              borderRadius: 3,
-              bgcolor: 'error.main',
-              color: '#ffffff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 8px 16px rgba(225, 29, 72, 0.2)',
-            }}
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.75 }}>
+          <Avatar
+            sx={(t) => ({
+              width: 42,
+              height: 42,
+              bgcolor: t.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : '#f1f5f9',
+              color: 'text.primary',
+              border: '1px solid',
+              borderColor: 'divider',
+            })}
           >
-            <SecurityIcon sx={{ fontSize: 30 }} />
-          </Box>
+            <SecurityIcon fontSize="small" />
+          </Avatar>
           <Box>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Typography variant="h5" sx={{ fontWeight: 800, letterSpacing: '-0.02em', color: 'text.primary' }}>
-                Super Admin Command Center
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
+              <Typography variant="h6" sx={{ fontWeight: 700, letterSpacing: '-0.01em', color: 'text.primary' }}>
+                Platform Overview
               </Typography>
               <Chip
-                label="Root Authority"
+                label="Super Admin"
                 size="small"
-                color="error"
-                sx={{ height: 22, fontSize: '0.68rem', fontWeight: 800 }}
+                variant="outlined"
+                sx={{ height: 22, fontSize: '0.72rem', fontWeight: 600, color: 'text.secondary' }}
               />
             </Box>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.3 }}>
-              {currentUser?.fullName} ({currentUser?.email}) • Enterprise Multi-Tenant Governance & Audit Logs
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.2 }}>
+              {currentUser?.fullName} ({currentUser?.email}) • Manage organizations, admins, teachers, and accounts
             </Typography>
           </Box>
         </Box>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
           <Button
             variant="outlined"
+            color="inherit"
             size="small"
-            startIcon={<RefreshIcon />}
+            startIcon={<RefreshIcon fontSize="small" />}
             onClick={() => {
               fetchSuperData();
               fetchActivityLogs(statusFilter, searchQuery);
             }}
             disabled={isLoading || isLogsLoading}
-            sx={{ textTransform: 'none', fontWeight: 600 }}
+            sx={{ textTransform: 'none', fontWeight: 500, borderColor: 'divider', color: 'text.secondary' }}
           >
             Refresh
           </Button>
           <Button
             variant="contained"
-            color="error"
+            color="primary"
             size="small"
-            startIcon={<PersonAddIcon />}
+            startIcon={<PersonAddIcon fontSize="small" />}
             onClick={() => setIsCreateAdminOpen(true)}
-            sx={{ fontWeight: 700, textTransform: 'none', px: 2, borderRadius: 2 }}
+            sx={{ fontWeight: 600, textTransform: 'none', px: 2 }}
           >
-            + Provision New School Admin
+            Add School Admin
           </Button>
         </Box>
       </Paper>
@@ -293,72 +289,72 @@ export function MuiSuperAdminDashboard({
 
       {/* 2. Platform Key Metrics */}
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(5, 1fr)' }, gap: 2 }}>
-        <Card sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
           <CardContent sx={{ p: 2 }}>
-            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase' }}>
-              Org Admins
+            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+              School Admins
             </Typography>
-            <Typography variant="h4" sx={{ fontWeight: 800, color: 'error.main', mt: 0.5 }}>
+            <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', mt: 0.5 }}>
               {isLoading ? <CircularProgress size={20} /> : metrics.totalAdmins}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              Provisioned by Super Admin
+              Organization admins
             </Typography>
           </CardContent>
         </Card>
 
-        <Card sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
           <CardContent sx={{ p: 2 }}>
-            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase' }}>
+            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
               Organizations
             </Typography>
-            <Typography variant="h4" sx={{ fontWeight: 800, color: 'primary.main', mt: 0.5 }}>
+            <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', mt: 0.5 }}>
               {isLoading ? <CircularProgress size={20} /> : metrics.totalOrganizations}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              Schools & Institutes
+              Schools & institutes
             </Typography>
           </CardContent>
         </Card>
 
-        <Card sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
           <CardContent sx={{ p: 2 }}>
-            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase' }}>
-              Total Faculty
+            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+              Teachers
             </Typography>
-            <Typography variant="h4" sx={{ fontWeight: 800, color: 'secondary.main', mt: 0.5 }}>
+            <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', mt: 0.5 }}>
               {isLoading ? <CircularProgress size={20} /> : metrics.totalTeachers}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              Registered Mentors
+              Active mentors
             </Typography>
           </CardContent>
         </Card>
 
-        <Card sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
           <CardContent sx={{ p: 2 }}>
-            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase' }}>
-              Total Students
+            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+              Students
             </Typography>
-            <Typography variant="h4" sx={{ fontWeight: 800, color: 'success.main', mt: 0.5 }}>
+            <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', mt: 0.5 }}>
               {isLoading ? <CircularProgress size={20} /> : metrics.totalStudents}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              Enrolled & Trial
+              Enrolled & trial
             </Typography>
           </CardContent>
         </Card>
 
-        <Card sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
           <CardContent sx={{ p: 2 }}>
-            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase' }}>
+            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
               Total Sessions
             </Typography>
-            <Typography variant="h4" sx={{ fontWeight: 800, color: 'text.primary', mt: 0.5 }}>
+            <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', mt: 0.5 }}>
               {isLoading ? <CircularProgress size={20} /> : metrics.totalSessions}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              Platform-wide slots
+              Across all schools
             </Typography>
           </CardContent>
         </Card>
@@ -376,8 +372,8 @@ export function MuiSuperAdminDashboard({
           <Tab
             icon={<LogsIcon fontSize="small" />}
             iconPosition="start"
-            label={`Activity Logs & Audit (${activityMetrics.totalAccounts || 0})`}
-            sx={{ textTransform: 'none', fontWeight: 700, color: tabIndex === 0 ? 'error.main' : undefined }}
+            label={`Activity & Accounts (${activityMetrics.totalAccounts || 0})`}
+            sx={{ textTransform: 'none', fontWeight: 600 }}
           />
           <Tab
             icon={<AdminIcon fontSize="small" />}
@@ -425,11 +421,11 @@ export function MuiSuperAdminDashboard({
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                 <Chip
                   label={`All Accounts (${activityMetrics.totalAccounts})`}
-                  color={statusFilter === 'all' ? 'error' : 'default'}
+                  color={statusFilter === 'all' ? 'primary' : 'default'}
                   variant={statusFilter === 'all' ? 'filled' : 'outlined'}
                   size="small"
                   onClick={() => setStatusFilter('all')}
-                  sx={{ fontWeight: 700, cursor: 'pointer' }}
+                  sx={{ fontWeight: 600, cursor: 'pointer' }}
                 />
                 <Chip
                   icon={<DotIcon sx={{ fontSize: '10px !important', color: '#16a34a' }} />}
@@ -468,10 +464,15 @@ export function MuiSuperAdminDashboard({
               </Box>
 
               {/* Search Bar */}
-              <Box component="form" onSubmit={handleSearchSubmit} sx={{ display: 'flex', gap: 1, minWidth: 260 }}>
+              <Box
+                component="form"
+                onSubmit={handleSearchSubmit}
+                sx={{ display: 'flex', gap: 1, width: { xs: '100%', sm: 'auto' }, minWidth: { xs: '100%', sm: 260 } }}
+              >
                 <TextField
                   placeholder="Search user, email, org..."
                   size="small"
+                  fullWidth
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   slotProps={{
@@ -485,27 +486,175 @@ export function MuiSuperAdminDashboard({
                   }}
                   sx={{ bgcolor: 'background.paper' }}
                 />
-                <Button type="submit" variant="outlined" size="small" sx={{ textTransform: 'none', fontWeight: 600 }}>
+                <Button
+                  type="submit"
+                  variant="outlined"
+                  size="small"
+                  sx={{ textTransform: 'none', fontWeight: 600, whiteSpace: 'nowrap', flexShrink: 0 }}
+                >
                   Search
                 </Button>
               </Box>
             </Box>
           </Paper>
 
-          {/* Activity Logs Table */}
-          <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
-            <Table size="small">
+          {/* Mobile Responsive Cards (xs - sm) */}
+          <Box sx={{ display: { xs: 'flex', md: 'none' }, flexDirection: 'column', gap: 1.5 }}>
+            {isLogsLoading ? (
+              <Paper sx={{ p: 4, textAlign: 'center' }}>
+                <CircularProgress size={24} />
+                <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
+                  Loading accounts...
+                </Typography>
+              </Paper>
+            ) : activityLogs && activityLogs.length > 0 ? (
+              activityLogs.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((log) => {
+                const isPwdVisible = Boolean(showPasswordMap[log._id]);
+                return (
+                  <Paper key={log._id} elevation={0} sx={{ p: 2, borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 1.5, mb: 1 }}>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', wordBreak: 'break-word' }}>
+                          {log.fullName}
+                        </Typography>
+                        <Typography variant="caption" sx={{ fontFamily: 'monospace', color: 'text.secondary', wordBreak: 'break-all' }}>
+                          {log.email}
+                        </Typography>
+                      </Box>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flexShrink: 0 }}>
+                        <DotIcon sx={{ fontSize: 10, color: log.isOnline ? '#16a34a' : '#94a3b8' }} />
+                        <Typography variant="caption" sx={{ fontWeight: 600, color: log.isOnline ? '#16a34a' : 'text.secondary', whiteSpace: 'nowrap' }}>
+                          {log.isOnline ? 'Online' : 'Offline'}
+                        </Typography>
+                      </Box>
+                    </Box>
+
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 0.75, mb: 1.25 }}>
+                      <Chip
+                        label={log.role}
+                        size="small"
+                        variant="outlined"
+                        sx={{ height: 20, fontSize: '0.68rem', fontWeight: 600 }}
+                      />
+                      {log.isTrial ? (
+                        <Chip
+                          icon={<TrialIcon sx={{ fontSize: '12px !important' }} />}
+                          label={
+                            log.trialRemainingHours && log.trialRemainingHours > 0
+                              ? `Trial: ${log.trialRemainingHours}h left`
+                              : 'Trial Expired'
+                          }
+                          size="small"
+                          color={log.trialRemainingHours && log.trialRemainingHours > 0 ? 'warning' : 'error'}
+                          sx={{ height: 20, fontSize: '0.65rem', fontWeight: 600 }}
+                        />
+                      ) : (
+                        <Chip
+                          label={log.accountStatus}
+                          size="small"
+                          color={log.accountStatus === 'ACTIVE' ? 'success' : 'default'}
+                          variant="outlined"
+                          sx={{ height: 20, fontSize: '0.65rem', fontWeight: 600 }}
+                        />
+                      )}
+                    </Box>
+
+                    <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1, mb: 1.5, fontSize: '0.75rem' }}>
+                      <Box>
+                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+                          Organization
+                        </Typography>
+                        <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary' }}>
+                          {log.organization} {log.classGrade && log.classGrade !== 'N/A' ? `• ${log.classGrade}` : ''}
+                        </Typography>
+                      </Box>
+                      <Box>
+                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+                          Password
+                        </Typography>
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                          <Typography variant="caption" sx={{ fontFamily: 'monospace', fontWeight: 600 }}>
+                            {isPwdVisible ? log.plainPassword : '••••••••'}
+                          </Typography>
+                          <IconButton size="small" onClick={() => togglePasswordVisibility(log._id)} sx={{ p: 0.25 }}>
+                            {isPwdVisible ? <VisibilityOff sx={{ fontSize: 15 }} /> : <Visibility sx={{ fontSize: 15 }} />}
+                          </IconButton>
+                        </Box>
+                      </Box>
+                    </Box>
+
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, pt: 1, borderTop: '1px solid', borderColor: 'divider' }}>
+                      <Typography variant="caption" color="text.secondary" sx={{ whiteSpace: 'nowrap' }}>
+                        Last active: {log.lastActiveAt ? new Date(log.lastActiveAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/A'}
+                      </Typography>
+                      {log._id === currentUser?._id ? (
+                        <Chip label="Current Session" size="small" sx={{ fontWeight: 600, fontSize: '0.68rem' }} />
+                      ) : (
+                        <Button
+                          variant="outlined"
+                          size="small"
+                          color="primary"
+                          startIcon={<BoltIcon sx={{ fontSize: '14px !important' }} />}
+                          onClick={() => setImpersonateTarget(log)}
+                          sx={{
+                            textTransform: 'none',
+                            fontWeight: 600,
+                            fontSize: '0.75rem',
+                            whiteSpace: 'nowrap',
+                            flexShrink: 0,
+                          }}
+                        >
+                          Direct Login
+                        </Button>
+                      )}
+                    </Box>
+                  </Paper>
+                );
+              })
+            ) : (
+              <Paper sx={{ p: 3, textAlign: 'center', color: 'text.secondary' }}>
+                No accounts match the selected filter.
+              </Paper>
+            )}
+            <Paper elevation={0} sx={{ border: '1px solid', borderColor: 'divider' }}>
+              <TablePagination
+                component="div"
+                count={activityLogs.length}
+                page={page}
+                onPageChange={(_, p) => setPage(p)}
+                rowsPerPage={rowsPerPage}
+                onRowsPerPageChange={(e) => {
+                  setRowsPerPage(parseInt(e.target.value, 10));
+                  setPage(0);
+                }}
+                rowsPerPageOptions={[5, 10, 25, 50]}
+              />
+            </Paper>
+          </Box>
+
+          {/* Desktop Activity Logs Table (md+) */}
+          <TableContainer
+            component={Paper}
+            sx={{
+              display: { xs: 'none', md: 'block' },
+              borderRadius: 2,
+              border: '1px solid',
+              borderColor: 'divider',
+              overflowX: 'auto',
+            }}
+          >
+            <Table size="small" sx={{ minWidth: 960 }}>
               <TableHead>
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 700 }}>Account & Role</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Username (Email)</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Password (Eye Toggle)</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>School / Organization</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Mobile No</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Session Timestamps</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Status & Trial</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }} align="center">
-                    Stealth Direct Login
+                  <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>Account & Role</TableCell>
+                  <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>Email</TableCell>
+                  <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>Password</TableCell>
+                  <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>Organization</TableCell>
+                  <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>Phone</TableCell>
+                  <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>Activity</TableCell>
+                  <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>Status</TableCell>
+                  <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }} align="right">
+                    Direct Login
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -513,7 +662,7 @@ export function MuiSuperAdminDashboard({
                 {isLogsLoading ? (
                   <TableRow>
                     <TableCell colSpan={8} align="center" sx={{ py: 4 }}>
-                      <CircularProgress size={24} sx={{ color: 'error.main' }} />
+                      <CircularProgress size={24} />
                       <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
                         Loading real-time activity logs...
                       </Typography>
@@ -526,28 +675,29 @@ export function MuiSuperAdminDashboard({
                     return (
                       <TableRow key={log._id} hover>
                         {/* Account & Role */}
-                        <TableCell>
-                          <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary' }}>
+                        <TableCell sx={{ minWidth: 165 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', whiteSpace: 'nowrap' }}>
                             {log.fullName}
                           </Typography>
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8, mt: 0.3 }}>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mt: 0.35, flexWrap: 'wrap' }}>
                             <Chip
                               label={log.role}
                               size="small"
+                              variant="outlined"
                               color={
                                 log.role === 'SUPER_ADMIN'
-                                  ? 'error'
+                                  ? 'default'
                                   : log.role === 'ADMIN'
                                   ? 'warning'
                                   : log.role === 'TEACHER'
                                   ? 'secondary'
                                   : 'primary'
                               }
-                              sx={{ height: 20, fontSize: '0.65rem', fontWeight: 800 }}
+                              sx={{ height: 20, fontSize: '0.65rem', fontWeight: 600 }}
                             />
                             {log.createdByName && (
-                              <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.68rem' }}>
-                                by {log.createdByName}
+                              <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.68rem', whiteSpace: 'nowrap' }}>
+                                {log.createdByName.replace(' (Public 72hr Trial)', '')}
                               </Typography>
                             )}
                           </Box>
@@ -555,27 +705,27 @@ export function MuiSuperAdminDashboard({
 
                         {/* Username / Email */}
                         <TableCell>
-                          <Typography variant="body2" sx={{ fontFamily: 'monospace', fontSize: '0.8rem' }}>
+                          <Typography variant="body2" sx={{ fontFamily: 'monospace', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
                             {log.email}
                           </Typography>
                         </TableCell>
 
                         {/* Password with Eye Toggle */}
-                        <TableCell>
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                        <TableCell sx={{ whiteSpace: 'nowrap' }}>
+                          <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
                             <Typography
                               variant="body2"
                               sx={(t) => ({
                                 fontFamily: 'monospace',
-                                fontWeight: 700,
-                                bgcolor: t.palette.mode === 'dark' ? 'rgba(255,255,255,0.08)' : '#f1f5f9',
+                                fontWeight: 600,
+                                bgcolor: t.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : '#f1f5f9',
                                 px: 1,
-                                py: 0.3,
+                                py: 0.25,
                                 borderRadius: 1,
-                                fontSize: '0.8rem',
+                                fontSize: '0.78rem',
                               })}
                             >
-                              {isPwdVisible ? log.plainPassword : '••••••••••••'}
+                              {isPwdVisible ? log.plainPassword : '••••••••'}
                             </Typography>
                             <IconButton size="small" onClick={() => togglePasswordVisibility(log._id)}>
                               {isPwdVisible ? <VisibilityOff fontSize="small" /> : <Visibility fontSize="small" />}
@@ -584,43 +734,43 @@ export function MuiSuperAdminDashboard({
                         </TableCell>
 
                         {/* Organization */}
-                        <TableCell>
-                          <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.8rem' }}>
+                        <TableCell sx={{ minWidth: 150 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 500, fontSize: '0.8rem' }}>
                             {log.organization}
                           </Typography>
                           {log.classGrade && log.classGrade !== 'N/A' && (
-                            <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+                            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', whiteSpace: 'nowrap' }}>
                               {log.classGrade}
                             </Typography>
                           )}
                         </TableCell>
 
                         {/* Mobile Phone */}
-                        <TableCell>
+                        <TableCell sx={{ whiteSpace: 'nowrap' }}>
                           <Typography variant="body2" sx={{ fontFamily: 'monospace', fontSize: '0.78rem' }}>
                             {log.phone || 'N/A'}
                           </Typography>
                         </TableCell>
 
                         {/* Timestamps */}
-                        <TableCell>
+                        <TableCell sx={{ whiteSpace: 'nowrap' }}>
                           <Typography variant="caption" sx={{ display: 'block', color: 'text.secondary', fontSize: '0.7rem' }}>
-                            <strong>Login:</strong> {log.lastLoginAt ? new Date(log.lastLoginAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Never'}
+                            <strong>In:</strong> {log.lastLoginAt ? new Date(log.lastLoginAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Never'}
                           </Typography>
                           <Typography variant="caption" sx={{ display: 'block', color: 'text.secondary', fontSize: '0.7rem' }}>
-                            <strong>Logout:</strong> {log.lastLogoutAt ? new Date(log.lastLogoutAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/A'}
+                            <strong>Out:</strong> {log.lastLogoutAt ? new Date(log.lastLogoutAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/A'}
                           </Typography>
                           <Typography variant="caption" sx={{ display: 'block', color: 'text.secondary', fontSize: '0.7rem' }}>
-                            <strong>Active:</strong> {log.lastActiveAt ? new Date(log.lastActiveAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/A'}
+                            <strong>Seen:</strong> {log.lastActiveAt ? new Date(log.lastActiveAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/A'}
                           </Typography>
                         </TableCell>
 
                         {/* Status & Trial */}
-                        <TableCell>
-                          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+                        <TableCell sx={{ whiteSpace: 'nowrap' }}>
+                          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, alignItems: 'flex-start' }}>
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                              <DotIcon sx={{ fontSize: 12, color: log.isOnline ? '#16a34a' : '#94a3b8' }} />
-                              <Typography variant="caption" sx={{ fontWeight: 700, color: log.isOnline ? '#16a34a' : '#64748b' }}>
+                              <DotIcon sx={{ fontSize: 10, color: log.isOnline ? '#16a34a' : '#94a3b8' }} />
+                              <Typography variant="caption" sx={{ fontWeight: 600, color: log.isOnline ? '#16a34a' : 'text.secondary' }}>
                                 {log.isOnline ? 'Online' : 'Offline'}
                               </Typography>
                             </Box>
@@ -635,7 +785,8 @@ export function MuiSuperAdminDashboard({
                                 }
                                 size="small"
                                 color={log.trialRemainingHours && log.trialRemainingHours > 0 ? 'warning' : 'error'}
-                                sx={{ height: 20, fontSize: '0.65rem', fontWeight: 700 }}
+                                variant="outlined"
+                                sx={{ height: 20, fontSize: '0.65rem', fontWeight: 600 }}
                               />
                             ) : (
                               <Chip
@@ -643,32 +794,32 @@ export function MuiSuperAdminDashboard({
                                 size="small"
                                 color={log.accountStatus === 'ACTIVE' ? 'success' : 'default'}
                                 variant="outlined"
-                                sx={{ height: 18, fontSize: '0.62rem', fontWeight: 700 }}
+                                sx={{ height: 18, fontSize: '0.62rem', fontWeight: 600 }}
                               />
                             )}
                           </Box>
                         </TableCell>
 
                         {/* Stealth Direct Login */}
-                        <TableCell align="center">
+                        <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
                           {log._id === currentUser?._id ? (
-                            <Chip label="Current Session" size="small" sx={{ fontWeight: 600, fontSize: '0.68rem' }} />
+                            <Chip label="Current Session" size="small" variant="outlined" sx={{ fontWeight: 600, fontSize: '0.68rem' }} />
                           ) : (
                             <Button
-                              variant="contained"
+                              variant="outlined"
                               size="small"
                               color="primary"
                               startIcon={<BoltIcon sx={{ fontSize: '14px !important' }} />}
                               onClick={() => setImpersonateTarget(log)}
                               sx={{
                                 textTransform: 'none',
-                                fontWeight: 700,
+                                fontWeight: 600,
                                 fontSize: '0.75rem',
                                 py: 0.4,
-                                px: 1.2,
+                                px: 1.4,
                                 borderRadius: 1.5,
-                                bgcolor: '#0f172a',
-                                '&:hover': { bgcolor: '#1e293b' },
+                                whiteSpace: 'nowrap',
+                                flexShrink: 0,
                               }}
                             >
                               Direct Login
@@ -705,8 +856,8 @@ export function MuiSuperAdminDashboard({
 
       {/* TAB 1: ORGANIZATION ADMINS LIST */}
       {tabIndex === 1 && (
-        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
-          <Table>
+        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider', overflowX: 'auto' }}>
+          <Table sx={{ minWidth: 650 }}>
             <TableHead>
               <TableRow>
                 <TableCell sx={{ fontWeight: 700 }}>Admin Name</TableCell>
@@ -764,8 +915,8 @@ export function MuiSuperAdminDashboard({
 
       {/* TAB 2: ORGANIZATIONS DIRECTORY */}
       {tabIndex === 2 && (
-        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
-          <Table>
+        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider', overflowX: 'auto' }}>
+          <Table sx={{ minWidth: 650 }}>
             <TableHead>
               <TableRow>
                 <TableCell sx={{ fontWeight: 700 }}>Organization / School Name</TableCell>
@@ -790,7 +941,7 @@ export function MuiSuperAdminDashboard({
                       <Chip label={org.studentsCount} size="small" color="success" sx={{ fontWeight: 700 }} />
                     </TableCell>
                     <TableCell>
-                      <Chip label="Active Institutional Node" size="small" color="primary" sx={{ fontWeight: 600, fontSize: '0.7rem' }} />
+                      <Chip label="Active" size="small" variant="outlined" color="success" sx={{ fontWeight: 600, fontSize: '0.72rem' }} />
                     </TableCell>
                   </TableRow>
                 ))
@@ -808,8 +959,8 @@ export function MuiSuperAdminDashboard({
 
       {/* TAB 3: FACULTY MEMBERS */}
       {tabIndex === 3 && (
-        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
-          <Table>
+        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider', overflowX: 'auto' }}>
+          <Table sx={{ minWidth: 650 }}>
             <TableHead>
               <TableRow>
                 <TableCell sx={{ fontWeight: 700 }}>Mentor Name</TableCell>
@@ -858,8 +1009,8 @@ export function MuiSuperAdminDashboard({
 
       {/* TAB 4: ENROLLED STUDENTS */}
       {tabIndex === 4 && (
-        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
-          <Table>
+        <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider', overflowX: 'auto' }}>
+          <Table sx={{ minWidth: 650 }}>
             <TableHead>
               <TableRow>
                 <TableCell sx={{ fontWeight: 700 }}>Student Name</TableCell>
