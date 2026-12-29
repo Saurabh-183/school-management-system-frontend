@@ -132,7 +132,7 @@ export function MuiAuthModal({ open, onClose, onAuthSuccess }: MuiAuthModalProps
               height: 38,
               borderRadius: 2,
               bgcolor: 'primary.main',
-              color: '#ffffff',
+              color: 'primary.contrastText',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

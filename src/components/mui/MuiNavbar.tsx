@@ -62,18 +62,16 @@ export function MuiNavbar({
   themeMode,
   onToggleTheme,
 }: MuiNavbarProps) {
-  const getRoleColor = (role?: UserRole): 'primary' | 'secondary' | 'warning' | 'error' | 'default' => {
+  const getRoleLabel = (role?: UserRole): string => {
     switch (role) {
       case 'SUPER_ADMIN':
-        return 'error';
+        return 'Super Admin';
       case 'ADMIN':
-        return 'warning';
+        return 'Admin';
       case 'TEACHER':
-        return 'secondary';
-      case 'STUDENT':
-        return 'primary';
+        return 'Teacher';
       default:
-        return 'default';
+        return 'Student';
     }
   };
 
@@ -127,9 +125,8 @@ export function MuiNavbar({
                 Mentora
               </Typography>
             </Box>
-            <Typography variant="caption" color="text.secondary" sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 0.5 }}>
-              <Box component="span" sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: 'success.main' }} />
-              Study Management
+            <Typography variant="caption" color="text.secondary" sx={{ display: { xs: 'none', sm: 'block' } }}>
+              Academic Portal
             </Typography>
           </Box>
         </Box>
@@ -155,18 +152,19 @@ export function MuiNavbar({
               <Avatar
                 src={currentUser.avatar || undefined}
                 alt={currentUser.fullName}
-                sx={{
+                sx={(t) => ({
                   width: { xs: 26, sm: 30 },
                   height: { xs: 26, sm: 30 },
                   fontSize: { xs: '0.75rem', sm: '0.8rem' },
-                  fontWeight: 700,
-                  bgcolor: currentUser.role === 'SUPER_ADMIN' ? 'error.main' : currentUser.role === 'ADMIN' ? 'warning.main' : currentUser.role === 'TEACHER' ? 'secondary.main' : 'primary.main',
-                }}
+                  fontWeight: 600,
+                  bgcolor: t.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : '#e2e8f0',
+                  color: 'text.primary',
+                })}
               >
                 {currentUser.fullName.charAt(0)}
               </Avatar>
               <Box sx={{ display: { xs: 'none', md: 'block' } }}>
-                <Typography variant="caption" sx={{ fontWeight: 700, display: 'block', lineHeight: 1.1, color: 'text.primary' }}>
+                <Typography variant="caption" sx={{ fontWeight: 600, display: 'block', lineHeight: 1.15, color: 'text.primary' }}>
                   {currentUser.fullName}
                 </Typography>
                 <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.68rem' }}>
@@ -174,18 +172,18 @@ export function MuiNavbar({
                 </Typography>
               </Box>
 
-              {/* Prominent Role Badge */}
+              {/* Role Badge */}
               <Chip
                 icon={getRoleIcon(currentUser.role)}
-                label={currentUser.role}
+                label={getRoleLabel(currentUser.role)}
                 size="small"
-                color={getRoleColor(currentUser.role)}
+                variant="outlined"
                 sx={{
-                  height: 24,
+                  height: 22,
                   fontSize: '0.7rem',
-                  fontWeight: 800,
-                  letterSpacing: '0.03em',
-                  boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+                  fontWeight: 600,
+                  color: 'text.secondary',
+                  borderColor: 'divider',
                   display: { xs: 'none', sm: 'inline-flex' },
                 }}
               />
@@ -217,25 +215,30 @@ export function MuiNavbar({
               )}
 
               {/* Logout Button */}
-              <Tooltip title="Log Out & Remove Session Token">
+              <Tooltip title="Log out">
                 <Button
                   size="small"
-                  variant="outlined"
-                  color="error"
+                  variant="text"
+                  color="inherit"
                   startIcon={<LogoutIcon sx={{ fontSize: '0.85rem' }} />}
                   onClick={onLogout}
                   sx={{
-                    fontSize: '0.72rem',
+                    fontSize: '0.75rem',
                     textTransform: 'none',
-                    fontWeight: 700,
-                    py: 0.2,
-                    px: { xs: 0.6, sm: 1.2 },
-                    minWidth: { xs: 32, sm: 'auto' },
+                    fontWeight: 500,
+                    color: 'text.secondary',
+                    py: 0.25,
+                    px: { xs: 0.6, sm: 1 },
+                    minWidth: { xs: 30, sm: 'auto' },
                     height: 26,
                     borderRadius: 1.5,
+                    '&:hover': {
+                      color: 'error.main',
+                      bgcolor: 'action.hover',
+                    },
                   }}
                 >
-                  <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Log Out</Box>
+                  <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Log out</Box>
                 </Button>
               </Tooltip>
             </Box>

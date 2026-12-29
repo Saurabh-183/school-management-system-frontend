@@ -79,144 +79,117 @@ export function MuiStudentDashboard({
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-      {/* 1. Header Banner */}
+      {/* 1. Header */}
       <Paper
         elevation={0}
-        sx={(t) => ({
-          p: { xs: 2.5, md: 3 },
-          borderRadius: 3,
+        sx={{
+          p: { xs: 2, md: 2.5 },
+          borderRadius: 2.5,
           border: '1px solid',
           borderColor: 'divider',
-          background:
-            t.palette.mode === 'dark'
-              ? 'linear-gradient(135deg, rgba(99, 102, 241, 0.16) 0%, #111827 100%)'
-              : 'linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%)',
+          bgcolor: 'background.paper',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 2,
-        })}
+        }}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.75 }}>
           <Avatar
-            sx={{
-              width: 52,
-              height: 52,
-              bgcolor: 'primary.main',
-              color: 'primary.contrastText',
-              fontSize: '1.25rem',
+            src={currentUser?.avatar || undefined}
+            sx={(t) => ({
+              width: 44,
+              height: 44,
+              bgcolor: t.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : '#f1f5f9',
+              color: 'text.primary',
+              border: '1px solid',
+              borderColor: 'divider',
+              fontSize: '1.1rem',
               fontWeight: 700,
-            }}
+            })}
           >
             {studentName.charAt(0)}
           </Avatar>
           <Box>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Typography variant="h5" sx={{ fontWeight: 800, letterSpacing: '-0.02em' }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
+              <Typography variant="h6" sx={{ fontWeight: 700, letterSpacing: '-0.01em' }}>
                 {studentName}
               </Typography>
               <Chip
                 icon={<SchoolIcon sx={{ fontSize: '0.85rem !important' }} />}
-                label="Student Portal"
-                color="primary"
+                label="Student"
+                variant="outlined"
                 size="small"
-                sx={{ fontWeight: 700, fontSize: '0.72rem' }}
+                sx={{ fontWeight: 600, fontSize: '0.72rem', color: 'text.secondary' }}
               />
             </Box>
             <Typography variant="body2" color="text.secondary">
-              {studentEmail} • Personalized Learning & Session Dashboard
+              {studentEmail} • My sessions & learning schedule
             </Typography>
           </Box>
         </Box>
 
         <Button
           variant="contained"
-          size="medium"
-          endIcon={<ArrowForwardIcon />}
+          size="small"
+          endIcon={<ArrowForwardIcon fontSize="small" />}
           onClick={onExploreAvailableSlots}
-          sx={{ fontWeight: 600, px: 2.5 }}
+          sx={{ fontWeight: 600, px: 2 }}
         >
-          Book New Session
+          Book a Session
         </Button>
       </Paper>
 
       {/* 2. KPI Metric Stat Cards */}
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' }, gap: 2.5 }}>
-        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: 'background.paper' }}>
-          <CardContent sx={{ p: 2.5 }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' }, gap: 2 }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, bgcolor: 'background.paper' }}>
+          <CardContent sx={{ p: 2.25 }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
-              <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>
+              <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary' }}>
                 Upcoming Sessions
               </Typography>
-              <Box
-                sx={(t) => ({
-                  p: 0.75,
-                  borderRadius: 1.5,
-                  bgcolor: t.palette.mode === 'dark' ? 'rgba(99, 102, 241, 0.16)' : 'primary.50',
-                  color: 'primary.main',
-                })}
-              >
-                <EventIcon fontSize="small" />
-              </Box>
+              <EventIcon fontSize="small" sx={{ color: 'text.secondary' }} />
             </Box>
-            <Typography variant="h4" sx={{ fontWeight: 800, color: 'primary.main' }}>
+            <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary' }}>
               {upcomingSessions.length}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              Confirmed classes waiting to be conducted
+              Confirmed upcoming classes
             </Typography>
           </CardContent>
         </Card>
 
-        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: 'background.paper' }}>
-          <CardContent sx={{ p: 2.5 }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, bgcolor: 'background.paper' }}>
+          <CardContent sx={{ p: 2.25 }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
-              <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>
+              <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary' }}>
                 Completed Sessions
               </Typography>
-              <Box
-                sx={(t) => ({
-                  p: 0.75,
-                  borderRadius: 1.5,
-                  bgcolor: t.palette.mode === 'dark' ? 'rgba(16, 185, 129, 0.16)' : '#ecfdf5',
-                  color: t.palette.mode === 'dark' ? '#34d399' : '#047857',
-                })}
-              >
-                <CheckCircleIcon fontSize="small" />
-              </Box>
+              <CheckCircleIcon fontSize="small" sx={{ color: 'text.secondary' }} />
             </Box>
-            <Typography variant="h4" sx={(t) => ({ fontWeight: 800, color: t.palette.mode === 'dark' ? '#34d399' : '#047857' })}>
+            <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary' }}>
               {completedSessions.length}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              Successfully attended learning slots
+              Attended classes
             </Typography>
           </CardContent>
         </Card>
 
-        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: 'background.paper' }}>
-          <CardContent sx={{ p: 2.5 }}>
+        <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, bgcolor: 'background.paper' }}>
+          <CardContent sx={{ p: 2.25 }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
-              <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>
+              <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary' }}>
                 Total Bookings
               </Typography>
-              <Box
-                sx={(t) => ({
-                  p: 0.75,
-                  borderRadius: 1.5,
-                  bgcolor: t.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : '#f4f4f5',
-                  color: 'text.primary',
-                })}
-              >
-                <HistoryEduIcon fontSize="small" />
-              </Box>
+              <HistoryEduIcon fontSize="small" sx={{ color: 'text.secondary' }} />
             </Box>
-            <Typography variant="h4" sx={{ fontWeight: 800, color: 'text.primary' }}>
+            <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary' }}>
               {totalBookings}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              Lifetime sessions booked across mentors
+              All booked sessions
             </Typography>
           </CardContent>
         </Card>

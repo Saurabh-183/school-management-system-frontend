@@ -174,30 +174,29 @@ export function MuiAuthScreen({ onAuthSuccess, themeMode, onToggleTheme }: MuiAu
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              width: 54,
-              height: 54,
-              borderRadius: 3,
+              width: 48,
+              height: 48,
+              borderRadius: 2.5,
               bgcolor: 'primary.main',
-              color: '#ffffff',
-              boxShadow: '0 8px 20px rgba(15, 23, 42, 0.18)',
+              color: 'primary.contrastText',
               mb: 1.5,
             }}
           >
-            <SchoolIcon sx={{ fontSize: 30 }} />
+            <SchoolIcon sx={{ fontSize: 26 }} />
           </Box>
-          <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', letterSpacing: '-0.02em' }}>
-            Mentora Learning & Management
+          <Typography variant="h5" sx={{ fontWeight: 700, color: 'text.primary', letterSpacing: '-0.015em' }}>
+            Mentora
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-            Enterprise Role-Based Academic Management Teacher & Student Portals
+            Sign in to manage sessions, classes, and learning materials
           </Typography>
         </Box>
 
         {/* Main Card */}
         <Card
+          elevation={0}
           sx={{
-            borderRadius: 3,
-            boxShadow: '0 12px 32px rgba(0, 0, 0, 0.08)',
+            borderRadius: 2.5,
             border: '1px solid',
             borderColor: 'divider',
             overflow: 'hidden',
@@ -449,10 +448,10 @@ export function MuiAuthScreen({ onAuthSuccess, themeMode, onToggleTheme }: MuiAu
           </CardContent>
         </Card>
 
-        {/* Security Footer */}
+        {/* Footer */}
         <Box sx={{ mt: 3, textAlign: 'center' }}>
           <Typography variant="caption" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5 }}>
-            <SecurityIcon sx={{ fontSize: 14 }} /> Mentora Secure Institutional Portal
+            <SecurityIcon sx={{ fontSize: 14 }} /> Mentora Academic Portal
           </Typography>
         </Box>
       </Container>

@@ -312,33 +312,30 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
     <>
       {/* 1. Floating Action Button in Bottom-Right Corner */}
       {!isOpen && (
-        <Tooltip title="Mentora AI Study Companion • Instant Academic Doubt Solver" placement="left">
+        <Tooltip title="Study Assistant" placement="left">
           <Fab
-            color="primary"
             onClick={handleOpenBot}
+            aria-label="Open study assistant"
             sx={{
               position: 'fixed',
-              bottom: 24,
-              right: 24,
+              bottom: 20,
+              right: 20,
               zIndex: 1300,
-              width: 58,
-              height: 58,
-              boxShadow: '0 8px 24px rgba(30, 41, 59, 0.35)',
-              transition: 'all 0.2s ease',
+              width: 48,
+              height: 48,
+              bgcolor: 'background.paper',
+              color: 'text.primary',
+              border: '1px solid',
+              borderColor: 'divider',
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.12)',
+              transition: 'transform 0.15s ease',
               '&:hover': {
-                transform: 'scale(1.08)',
-                boxShadow: '0 12px 28px rgba(30, 41, 59, 0.45)',
+                bgcolor: 'action.hover',
+                transform: 'scale(1.04)',
               },
             }}
           >
-            <Badge
-              variant="dot"
-              color="success"
-              overlap="circular"
-              anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-            >
-              <BotIcon sx={{ fontSize: 30, color: '#ffffff' }} />
-            </Badge>
+            <BotIcon sx={{ fontSize: 24, color: 'primary.main' }} />
           </Fab>
         </Tooltip>
       )}
@@ -393,7 +390,7 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
               )}
 
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Avatar sx={{ width: 28, height: 28, bgcolor: 'primary.main', fontSize: '0.8rem' }}>
+                <Avatar sx={{ width: 28, height: 28, bgcolor: 'primary.main', color: 'primary.contrastText', fontSize: '0.8rem' }}>
                   <BrainIcon sx={{ fontSize: 16 }} />
                 </Avatar>
                 <Box>
@@ -513,7 +510,7 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
                         p: 1.8,
                         borderRadius: 2.5,
                         bgcolor: msg.sender === 'user' ? 'primary.main' : 'background.paper',
-                        color: msg.sender === 'user' ? '#ffffff' : 'text.primary',
+                        color: msg.sender === 'user' ? 'primary.contrastText' : 'text.primary',
                         boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
                         border: msg.sender === 'assistant' ? `1px solid ${t.palette.divider}` : 'none',
                         borderBottomRightRadius: msg.sender === 'user' ? 4 : 20,
@@ -552,8 +549,8 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
                 {isTyping && (
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, alignSelf: 'flex-start', p: 1.2, bgcolor: 'background.paper', borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
                     <CircularProgress size={14} color="primary" />
-                    <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-                      Mentora AI is formulating response...
+                    <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 500 }}>
+                      Thinking...
                     </Typography>
                   </Box>
                 )}
@@ -627,7 +624,7 @@ $$ax^2 + bx + c = 0 \\quad (a \\neq 0)$$
                       : t.palette.mode === 'dark'
                         ? 'rgba(255,255,255,0.08)'
                         : '#f1f5f9',
-                    color: inputMessage.trim() ? '#ffffff' : 'text.disabled',
+                    color: inputMessage.trim() ? 'primary.contrastText' : 'text.disabled',
                     '&:hover': {
                       bgcolor: inputMessage.trim()
                         ? 'primary.dark'

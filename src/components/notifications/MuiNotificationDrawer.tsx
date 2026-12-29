@@ -174,7 +174,7 @@ export function MuiNotificationDrawer({
               height: 36,
               borderRadius: 2,
               bgcolor: 'primary.main',
-              color: '#ffffff',
+              color: 'primary.contrastText',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -407,8 +407,8 @@ export function MuiNotificationDrawer({
           textAlign: 'center',
         }}
       >
-        <Typography variant="caption" sx={{ color: '#94a3b8', fontSize: '0.72rem' }}>
-          Mentora Security Architecture • Instant Academic Notification Dispatch
+        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.72rem' }}>
+          Mentora Notifications
         </Typography>
       </Box>
     </Drawer>

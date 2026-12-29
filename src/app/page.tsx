@@ -660,7 +660,7 @@ export default function Home() {
               height: 52,
               borderRadius: 3,
               bgcolor: 'primary.main',
-              color: '#ffffff',
+              color: 'primary.contrastText',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
