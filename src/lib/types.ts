@@ -1,4 +1,4 @@
-export type UserRole = 'SUPER_ADMIN' | 'ADMIN' | 'TEACHER' | 'STUDENT';
+export type UserRole = 'SUPER_ADMIN' | 'PRINCIPAL' | 'ADMIN' | 'TEACHER' | 'STUDENT' | 'PARENT';
 
 export interface User {
   _id: string;
@@ -6,7 +6,10 @@ export interface User {
   email: string;
   phone: string;
   role: UserRole;
+  schoolId?: string | null;
   teacherId?: string | null;
+  classroomId?: string | null;
+  studentIds?: string[];
   organization?: string;
   classGrade?: string;
   avatar?: string | null;
@@ -140,12 +143,16 @@ export interface OrganizationSummary {
 
 export interface SuperAdminOverviewResponse {
   metrics: {
+    totalSchools?: number;
+    totalPrincipals?: number;
     totalAdmins: number;
     totalOrganizations: number;
     totalTeachers: number;
     totalStudents: number;
     totalSessions: number;
   };
+  schools?: import('./erpTypes').School[];
+  principals?: User[];
   admins: User[];
   organizations: OrganizationSummary[];
   teachers: Teacher[];
@@ -277,7 +284,7 @@ export interface AppNotification {
   relatedSessionId?: string | null;
   relatedResourceType?: 'notes' | 'video' | 'document' | 'session' | 'teacher' | null;
   targetTab?: string | null;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
   isRead: boolean;
   readAt?: string | null;
   createdAt: string;
