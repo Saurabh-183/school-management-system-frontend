@@ -207,23 +207,23 @@ export const api = {
   },
 
   // School Admin provisions Teacher under their facility
-  async provisionTeacher(payload: import('./types').CreateTeacherPayload): Promise<any> {
+  async provisionTeacher(payload: import('./types').CreateTeacherPayload): Promise<User> {
     const res = await fetch(`${API_BASE_URL}/admin/create-teacher`, {
       method: 'POST',
       headers: getAuthHeaders(),
       body: JSON.stringify(payload),
     });
-    return handleResponse<any>(res);
+    return handleResponse<User>(res);
   },
 
   // Teacher or Admin enrolls Student under their class/facility
-  async createStudent(payload: import('./types').CreateStudentPayload): Promise<any> {
+  async createStudent(payload: import('./types').CreateStudentPayload): Promise<User> {
     const res = await fetch(`${API_BASE_URL}/admin/create-student`, {
       method: 'POST',
       headers: getAuthHeaders(),
       body: JSON.stringify(payload),
     });
-    return handleResponse<any>(res);
+    return handleResponse<User>(res);
   },
 
   // API 1: Create User
@@ -353,13 +353,13 @@ export const api = {
   },
 
   // Super Admin: Create new Organization / School Admin
-  async createAdmin(payload: import('./types').CreateAdminPayload): Promise<any> {
+  async createAdmin(payload: import('./types').CreateAdminPayload): Promise<User> {
     const res = await fetch(`${API_BASE_URL}/admin/create-admin`, {
       method: 'POST',
       headers: getAuthHeaders(),
       body: JSON.stringify(payload),
     });
-    return handleResponse<any>(res);
+    return handleResponse<User>(res);
   },
 
   // Organization / School Admin overview
@@ -372,53 +372,53 @@ export const api = {
   },
 
   // Learning Resources: Notes, Videos, Documents
-  async getSessionResources(sessionId: string): Promise<any> {
+  async getSessionResources(sessionId: string): Promise<Session> {
     const res = await fetch(`${API_BASE_URL}/sessions/${sessionId}/resources`, {
       headers: getAuthHeaders(),
       cache: 'no-store',
     });
-    return handleResponse<any>(res);
+    return handleResponse<Session>(res);
   },
 
-  async addLectureNote(sessionId: string, data: { title: string; content: string }): Promise<any> {
+  async addLectureNote(sessionId: string, data: { title: string; content: string }): Promise<Session> {
     const res = await fetch(`${API_BASE_URL}/sessions/${sessionId}/notes`, {
       method: 'POST',
       headers: getAuthHeaders(),
       body: JSON.stringify(data),
     });
-    return handleResponse<any>(res);
+    return handleResponse<Session>(res);
   },
 
-  async addVideoLecture(sessionId: string, data: { title: string; videoUrl: string; duration?: string; description?: string }): Promise<any> {
+  async addVideoLecture(sessionId: string, data: { title: string; videoUrl: string; duration?: string; description?: string }): Promise<Session> {
     const res = await fetch(`${API_BASE_URL}/sessions/${sessionId}/videos`, {
       method: 'POST',
       headers: getAuthHeaders(),
       body: JSON.stringify(data),
     });
-    return handleResponse<any>(res);
+    return handleResponse<Session>(res);
   },
 
-  async addSubjectDocument(sessionId: string, data: { title: string; fileUrl: string; fileType?: string; fileSize?: string }): Promise<any> {
+  async addSubjectDocument(sessionId: string, data: { title: string; fileUrl: string; fileType?: string; fileSize?: string }): Promise<Session> {
     const res = await fetch(`${API_BASE_URL}/sessions/${sessionId}/documents`, {
       method: 'POST',
       headers: getAuthHeaders(),
       body: JSON.stringify(data),
     });
-    return handleResponse<any>(res);
+    return handleResponse<Session>(res);
   },
 
   // 1-Click Cloud Database Seeder
-  async seedDemoData(): Promise<any> {
+  async seedDemoData(): Promise<{ success: boolean; message: string }> {
     const res = await fetch(`${API_BASE_URL}/seed`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ reset: true }),
     });
-    const json = await res.json().catch(() => null);
+    const json = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
     if (!res.ok) {
       throw new Error(json?.message || `Seeding failed with status ${res.status}`);
     }
-    return json;
+    return { success: Boolean(json?.success), message: json?.message || 'Seeded successfully' };
   },
 
   // Notification System Endpoints

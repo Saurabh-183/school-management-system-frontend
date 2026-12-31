@@ -25,6 +25,8 @@ import {
   Notifications as NotificationsIcon,
   DarkMode as DarkModeIcon,
   LightMode as LightModeIcon,
+  AccountBalance as PrincipalIcon,
+  FamilyRestroom as ParentIcon,
 } from '@mui/icons-material';
 import { User, UserRole } from '@/lib/types';
 import { ThemeMode } from '@/theme/theme';
@@ -66,10 +68,14 @@ export function MuiNavbar({
     switch (role) {
       case 'SUPER_ADMIN':
         return 'Super Admin';
+      case 'PRINCIPAL':
+        return 'Principal';
       case 'ADMIN':
         return 'Admin';
       case 'TEACHER':
         return 'Teacher';
+      case 'PARENT':
+        return 'Parent';
       default:
         return 'Student';
     }
@@ -79,16 +85,23 @@ export function MuiNavbar({
     switch (role) {
       case 'SUPER_ADMIN':
         return <SecurityIcon sx={{ fontSize: '0.9rem' }} />;
+      case 'PRINCIPAL':
+        return <PrincipalIcon sx={{ fontSize: '0.9rem' }} />;
       case 'ADMIN':
         return <AdminIcon sx={{ fontSize: '0.9rem' }} />;
       case 'TEACHER':
         return <TeacherIcon sx={{ fontSize: '0.9rem' }} />;
+      case 'PARENT':
+        return <ParentIcon sx={{ fontSize: '0.9rem' }} />;
       default:
         return <SchoolIcon sx={{ fontSize: '0.9rem' }} />;
     }
   };
 
-  const canSchedule = currentUser?.role === 'TEACHER' || currentUser?.role === 'ADMIN';
+  const canSchedule =
+    currentUser?.role === 'TEACHER' ||
+    currentUser?.role === 'ADMIN' ||
+    currentUser?.role === 'PRINCIPAL';
   const canRegisterStudent = currentUser?.role === 'TEACHER';
 
   return (
