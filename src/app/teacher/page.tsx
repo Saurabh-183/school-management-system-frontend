@@ -1,0 +1,105 @@
+'use client';
+
+import React, { useMemo, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Box, Paper, Tab, Tabs } from '@mui/material';
+import {
+  Assessment as GradesIcon,
+  EventNote as ScheduleIcon,
+  FactCheck as AttendanceIcon,
+} from '@mui/icons-material';
+import { api } from '@/lib/api';
+import { RoleGuardShell } from '@/components/shell/RoleGuardShell';
+import { useAppContext } from '@/components/providers/AppProviders';
+import { MuiTeacherDashboard } from '@/components/mui/MuiTeacherDashboard';
+import { MuiAcademicsPanel } from '@/components/erp/MuiAcademicsPanel';
+import { MuiGradesFeesPanel } from '@/components/erp/MuiGradesFeesPanel';
+import { MuiCreateSessionDialog } from '@/components/mui/MuiCreateSessionDialog';
+
+export default function TeacherPage() {
+  const queryClient = useQueryClient();
+  const { currentUser, notify } = useAppContext();
+
+  const [tab, setTab] = useState(0);
+  const [createSessionOpen, setCreateSessionOpen] = useState(false);
+
+  const teachersQuery = useQuery({
+    queryKey: ['teachers', currentUser?.schoolId],
+    queryFn: () => api.getTeachers(),
+    enabled: Boolean(currentUser),
+  });
+
+  const usersQuery = useQuery({
+    queryKey: ['users', currentUser?.schoolId],
+    queryFn: () => api.getUsers(),
+    enabled: Boolean(currentUser),
+  });
+
+  const targetTeacherId = currentUser?.teacherId || teachersQuery.data?.[0]?._id || '';
+
+  const teacherSessionsQuery = useQuery({
+    queryKey: ['teacher-sessions', targetTeacherId],
+    queryFn: () => api.getTeacherSessions(targetTeacherId),
+    enabled: Boolean(targetTeacherId),
+  });
+
+  const students = useMemo(
+    () => (usersQuery.data || []).filter((u) => u.role === 'STUDENT'),
+    [usersQuery.data]
+  );
+  const teachers = teachersQuery.data || [];
+
+  return (
+    <RoleGuardShell
+      allowedRoles={['TEACHER', 'ADMIN', 'PRINCIPAL', 'SUPER_ADMIN']}
+      onOpenCreateSession={() => setCreateSessionOpen(true)}
+    >
+      {currentUser && (
+        <Box className="flex flex-col gap-4">
+          <Paper variant="outlined" sx={{ borderRadius: 2.5 }}>
+            <Tabs value={tab} onChange={(_, val) => setTab(val)} variant="scrollable" scrollButtons="auto">
+              <Tab icon={<ScheduleIcon fontSize="small" />} iconPosition="start" label="My Teaching Schedule" />
+              <Tab icon={<AttendanceIcon fontSize="small" />} iconPosition="start" label="Academics & Attendance" />
+              <Tab icon={<GradesIcon fontSize="small" />} iconPosition="start" label="Grades & Announcements" />
+            </Tabs>
+          </Paper>
+
+          {tab === 0 && (
+            <MuiTeacherDashboard
+              teacherData={teacherSessionsQuery.data || null}
+              currentUser={currentUser}
+              onOpenScheduleSlot={() => setCreateSessionOpen(true)}
+              onCompleteSession={async (sessionId) => {
+                await api.completeSession(sessionId);
+                notify('success', 'Session marked as completed.');
+                await queryClient.invalidateQueries({ queryKey: ['teacher-sessions'] });
+              }}
+              onRefresh={() => {
+                void teacherSessionsQuery.refetch();
+              }}
+              isLoading={teacherSessionsQuery.isLoading}
+            />
+          )}
+
+          {tab === 1 && (
+            <MuiAcademicsPanel currentUser={currentUser} teachers={teachers} students={students} />
+          )}
+
+          {tab === 2 && <MuiGradesFeesPanel currentUser={currentUser} students={students} />}
+
+          <MuiCreateSessionDialog
+            open={createSessionOpen}
+            onClose={() => setCreateSessionOpen(false)}
+            teachers={teachers}
+            defaultTeacherId={targetTeacherId}
+            onSubmit={async (payload) => {
+              await api.createSession(payload);
+              notify('success', 'Mentorship session scheduled.');
+              await queryClient.invalidateQueries({ queryKey: ['teacher-sessions'] });
+            }}
+          />
+        </Box>
+      )}
+    </RoleGuardShell>
+  );
+}
