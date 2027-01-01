@@ -8,11 +8,7 @@ import {
   IconButton,
   Button,
   Chip,
-  Divider,
   List,
-  ListItem,
-  ListItemAvatar,
-  ListItemText,
   Avatar,
   Tooltip,
   CircularProgress,
@@ -34,15 +30,18 @@ import {
   FiberManualRecord as UnreadDotIcon,
 } from '@mui/icons-material';
 import { AppNotification } from '@/lib/types';
+import { useRealtimeNotifications } from '@/hooks/useRealtimeNotifications';
 
 interface MuiNotificationDrawerProps {
   open: boolean;
   onClose: () => void;
+  userId?: string | null;
   notifications: AppNotification[];
   unreadCount: number;
   isLoading?: boolean;
   onMarkAllAsRead: () => Promise<void>;
   onNotificationClick: (notification: AppNotification) => void;
+  onIncomingNotification?: (notification: AppNotification) => void;
 }
 
 function formatRelativeTime(dateString: string): string {
@@ -81,12 +80,15 @@ function formatExactStamp(dateString: string): string {
 export function MuiNotificationDrawer({
   open,
   onClose,
+  userId,
   notifications,
   unreadCount,
   isLoading = false,
   onMarkAllAsRead,
   onNotificationClick,
+  onIncomingNotification,
 }: MuiNotificationDrawerProps) {
+  const { isSocketConnected } = useRealtimeNotifications(userId, onIncomingNotification);
   const getNotificationIcon = (notif: AppNotification) => {
     if (notif.relatedResourceType === 'video') {
       return (
@@ -219,9 +221,18 @@ export function MuiNotificationDrawer({
           justifyContent: 'space-between',
         })}
       >
-        <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary' }}>
-          {notifications.length} Total Alerts
-        </Typography>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary' }}>
+            {notifications.length} Total Alerts
+          </Typography>
+          <Chip
+            size="small"
+            label={isSocketConnected ? 'Live Socket' : 'Polling Fallback'}
+            color={isSocketConnected ? 'success' : 'default'}
+            variant="outlined"
+            sx={{ height: 18, fontSize: '0.65rem', fontWeight: 700 }}
+          />
+        </Box>
         {unreadCount > 0 && (
           <Button
             size="small"

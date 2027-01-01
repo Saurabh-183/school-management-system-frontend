@@ -127,6 +127,9 @@ export type NotificationType =
   | 'SESSION_BOOKED'
   | 'SESSION_SCHEDULED'
   | 'SESSION_COMPLETED'
+  | 'LEAVE_UPDATE'
+  | 'ATTENDANCE_ALERT'
+  | 'TIMETABLE_UPDATE'
   | 'SYSTEM';
 
 export interface AppNotification {

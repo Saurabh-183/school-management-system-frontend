@@ -7,6 +7,7 @@ import {
   Assessment as GradesIcon,
   Dashboard as ScheduleIcon,
   EventAvailable as BookIcon,
+  EventBusy as LeaveIcon,
   FactCheck as AttendanceIcon,
 } from '@mui/icons-material';
 import { api } from '@/lib/api';
@@ -16,6 +17,7 @@ import { MuiAvailableSessionsTable } from '@/components/mui/MuiAvailableSessions
 import { MuiStudentDashboard } from '@/components/mui/MuiStudentDashboard';
 import { MuiAcademicsPanel } from '@/components/erp/MuiAcademicsPanel';
 import { MuiGradesFeesPanel } from '@/components/erp/MuiGradesFeesPanel';
+import { MuiLeaveRequestPanel } from '@/components/erp/MuiLeaveRequestPanel';
 import { MuiStudentStudyChatbot } from '@/components/chatbot/MuiStudentStudyChatbot';
 
 export default function StudentPage() {
@@ -61,6 +63,7 @@ export default function StudentPage() {
               <Tab icon={<ScheduleIcon fontSize="small" />} iconPosition="start" label="My Learning Schedule" />
               <Tab icon={<BookIcon fontSize="small" />} iconPosition="start" label={`Available Sessions (${totalSessions})`} />
               <Tab icon={<AttendanceIcon fontSize="small" />} iconPosition="start" label="Attendance & Subjects" />
+              <Tab icon={<LeaveIcon fontSize="small" />} iconPosition="start" label="Leave Requests" />
               <Tab icon={<GradesIcon fontSize="small" />} iconPosition="start" label="Grades, Fees & Notices" />
             </Tabs>
           </Paper>
@@ -117,7 +120,9 @@ export default function StudentPage() {
             <MuiAcademicsPanel currentUser={currentUser} teachers={[]} students={[currentUser]} />
           )}
 
-          {tab === 3 && <MuiGradesFeesPanel currentUser={currentUser} students={[currentUser]} />}
+          {tab === 3 && <MuiLeaveRequestPanel currentUser={currentUser} />}
+
+          {tab === 4 && <MuiGradesFeesPanel currentUser={currentUser} students={[currentUser]} />}
 
           <MuiStudentStudyChatbot currentUser={currentUser} />
         </Box>

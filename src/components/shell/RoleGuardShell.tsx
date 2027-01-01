@@ -216,11 +216,15 @@ export function RoleGuardShell({
         <MuiNotificationDrawer
           open={drawerOpen}
           onClose={() => setDrawerOpen(false)}
+          userId={currentUser._id}
           notifications={notificationsQuery.data?.notifications || []}
           unreadCount={notificationsQuery.data?.unreadCount || 0}
           isLoading={notificationsQuery.isLoading}
           onMarkAllAsRead={handleMarkAllRead}
           onNotificationClick={handleNotificationClick}
+          onIncomingNotification={(notif) => {
+            notify('info', `${notif.title}`);
+          }}
         />
       </Box>
     </AntiScreenshotProtection>
