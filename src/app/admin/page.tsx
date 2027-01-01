@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Box, Paper, Tab, Tabs } from '@mui/material';
 import {
+  CalendarViewWeek as TimetableIcon,
   Class as ClassesIcon,
   Dashboard as OverviewIcon,
   FactCheck as AttendanceIcon,
@@ -18,6 +19,7 @@ import { MuiAdminDashboard } from '@/components/mui/MuiAdminDashboard';
 import { MuiClassSectionsSetup } from '@/components/erp/MuiClassSectionsSetup';
 import { MuiSubjectMatrixSetup } from '@/components/erp/MuiSubjectMatrixSetup';
 import { MuiCsvImportWizard } from '@/components/erp/MuiCsvImportWizard';
+import { MuiWeeklyTimetableBuilder } from '@/components/erp/MuiWeeklyTimetableBuilder';
 import { MuiStudentTable } from '@/components/mui/MuiStudentTable';
 import { MuiTeacherTable } from '@/components/mui/MuiTeacherTable';
 import { MuiAcademicsPanel } from '@/components/erp/MuiAcademicsPanel';
@@ -78,18 +80,14 @@ export default function AdminPage() {
       {currentUser && (
         <Box className="flex flex-col gap-4">
           <Paper variant="outlined" sx={{ borderRadius: 2.5 }}>
-            <Tabs
-              value={tab}
-              onChange={(_, val) => setTab(val)}
-              variant="scrollable"
-              scrollButtons="auto"
-            >
+            <Tabs value={tab} onChange={(_, val) => setTab(val)} variant="scrollable" scrollButtons="auto">
               <Tab icon={<OverviewIcon fontSize="small" />} iconPosition="start" label="Admin Overview" />
               <Tab icon={<ClassesIcon fontSize="small" />} iconPosition="start" label="Academic Years & Sections" />
               <Tab icon={<MatrixIcon fontSize="small" />} iconPosition="start" label="Subject–Teacher Matrix" />
+              <Tab icon={<TimetableIcon fontSize="small" />} iconPosition="start" label="Weekly Timetable" />
               <Tab icon={<CsvIcon fontSize="small" />} iconPosition="start" label="CSV Student Import" />
               <Tab icon={<PeopleIcon fontSize="small" />} iconPosition="start" label={`Directories (${students.length}/${teachers.length})`} />
-              <Tab icon={<AttendanceIcon fontSize="small" />} iconPosition="start" label="Attendance, Grades & Fees" />
+              <Tab icon={<AttendanceIcon fontSize="small" />} iconPosition="start" label="Grades & Fees" />
             </Tabs>
           </Paper>
 
@@ -113,9 +111,11 @@ export default function AdminPage() {
 
           {tab === 2 && <MuiSubjectMatrixSetup teachers={teachers} />}
 
-          {tab === 3 && <MuiCsvImportWizard />}
+          {tab === 3 && <MuiWeeklyTimetableBuilder teachers={teachers} />}
 
-          {tab === 4 && (
+          {tab === 4 && <MuiCsvImportWizard />}
+
+          {tab === 5 && (
             <Box className="flex flex-col gap-5">
               <MuiStudentTable
                 students={students}
@@ -140,7 +140,7 @@ export default function AdminPage() {
             </Box>
           )}
 
-          {tab === 5 && (
+          {tab === 6 && (
             <Box className="flex flex-col gap-5">
               <MuiAcademicsPanel currentUser={currentUser} teachers={teachers} students={students} />
               <MuiGradesFeesPanel currentUser={currentUser} students={students} />

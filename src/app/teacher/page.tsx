@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Box, Paper, Tab, Tabs } from '@mui/material';
 import {
   Assessment as GradesIcon,
+  EventBusy as LeaveIcon,
   EventNote as ScheduleIcon,
   FactCheck as AttendanceIcon,
 } from '@mui/icons-material';
@@ -12,7 +13,8 @@ import { api } from '@/lib/api';
 import { RoleGuardShell } from '@/components/shell/RoleGuardShell';
 import { useAppContext } from '@/components/providers/AppProviders';
 import { MuiTeacherDashboard } from '@/components/mui/MuiTeacherDashboard';
-import { MuiAcademicsPanel } from '@/components/erp/MuiAcademicsPanel';
+import { MuiTeacherAttendanceSheet } from '@/components/erp/MuiTeacherAttendanceSheet';
+import { MuiLeaveRequestPanel } from '@/components/erp/MuiLeaveRequestPanel';
 import { MuiGradesFeesPanel } from '@/components/erp/MuiGradesFeesPanel';
 import { MuiCreateSessionDialog } from '@/components/mui/MuiCreateSessionDialog';
 
@@ -59,7 +61,8 @@ export default function TeacherPage() {
           <Paper variant="outlined" sx={{ borderRadius: 2.5 }}>
             <Tabs value={tab} onChange={(_, val) => setTab(val)} variant="scrollable" scrollButtons="auto">
               <Tab icon={<ScheduleIcon fontSize="small" />} iconPosition="start" label="My Teaching Schedule" />
-              <Tab icon={<AttendanceIcon fontSize="small" />} iconPosition="start" label="Academics & Attendance" />
+              <Tab icon={<AttendanceIcon fontSize="small" />} iconPosition="start" label="1-Click Attendance Sheet" />
+              <Tab icon={<LeaveIcon fontSize="small" />} iconPosition="start" label="Leave Requests" />
               <Tab icon={<GradesIcon fontSize="small" />} iconPosition="start" label="Grades & Announcements" />
             </Tabs>
           </Paper>
@@ -81,11 +84,11 @@ export default function TeacherPage() {
             />
           )}
 
-          {tab === 1 && (
-            <MuiAcademicsPanel currentUser={currentUser} teachers={teachers} students={students} />
-          )}
+          {tab === 1 && <MuiTeacherAttendanceSheet students={students} />}
 
-          {tab === 2 && <MuiGradesFeesPanel currentUser={currentUser} students={students} />}
+          {tab === 2 && <MuiLeaveRequestPanel currentUser={currentUser} />}
+
+          {tab === 3 && <MuiGradesFeesPanel currentUser={currentUser} students={students} />}
 
           <MuiCreateSessionDialog
             open={createSessionOpen}
