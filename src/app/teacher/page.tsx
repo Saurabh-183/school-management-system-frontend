@@ -5,9 +5,11 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Box, Paper, Tab, Tabs } from '@mui/material';
 import {
   Assessment as GradesIcon,
+  Assignment as CourseworkIcon,
   EventBusy as LeaveIcon,
   EventNote as ScheduleIcon,
   FactCheck as AttendanceIcon,
+  Grading as MarksGridIcon,
 } from '@mui/icons-material';
 import { api } from '@/lib/api';
 import { RoleGuardShell } from '@/components/shell/RoleGuardShell';
@@ -16,6 +18,8 @@ import { MuiTeacherDashboard } from '@/components/mui/MuiTeacherDashboard';
 import { MuiTeacherAttendanceSheet } from '@/components/erp/MuiTeacherAttendanceSheet';
 import { MuiLeaveRequestPanel } from '@/components/erp/MuiLeaveRequestPanel';
 import { MuiGradesFeesPanel } from '@/components/erp/MuiGradesFeesPanel';
+import { MuiTeacherMarksGrid } from '@/components/erp/MuiTeacherMarksGrid';
+import { MuiTeacherCourseworkPanel } from '@/components/erp/MuiTeacherCourseworkPanel';
 import { MuiCreateSessionDialog } from '@/components/mui/MuiCreateSessionDialog';
 
 export default function TeacherPage() {
@@ -64,6 +68,8 @@ export default function TeacherPage() {
               <Tab icon={<AttendanceIcon fontSize="small" />} iconPosition="start" label="1-Click Attendance Sheet" />
               <Tab icon={<LeaveIcon fontSize="small" />} iconPosition="start" label="Leave Requests" />
               <Tab icon={<GradesIcon fontSize="small" />} iconPosition="start" label="Grades & Announcements" />
+              <Tab icon={<MarksGridIcon fontSize="small" />} iconPosition="start" label="Marks Entry Grid" />
+              <Tab icon={<CourseworkIcon fontSize="small" />} iconPosition="start" label="Coursework & Messages" />
             </Tabs>
           </Paper>
 
@@ -89,6 +95,10 @@ export default function TeacherPage() {
           {tab === 2 && <MuiLeaveRequestPanel currentUser={currentUser} />}
 
           {tab === 3 && <MuiGradesFeesPanel currentUser={currentUser} students={students} />}
+
+          {tab === 4 && <MuiTeacherMarksGrid students={students} />}
+
+          {tab === 5 && <MuiTeacherCourseworkPanel />}
 
           <MuiCreateSessionDialog
             open={createSessionOpen}
