@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { RoleGuardShell } from '@/components/shell/RoleGuardShell';
-import { MuiParentDashboard } from '@/components/erp/MuiParentDashboard';
+import { MuiParentPortal } from '@/components/erp/MuiParentPortal';
 import { useAppContext } from '@/components/providers/AppProviders';
 
 export default function ParentPage() {
@@ -10,7 +10,7 @@ export default function ParentPage() {
 
   return (
     <RoleGuardShell allowedRoles={['PARENT', 'SUPER_ADMIN']}>
-      {currentUser && <MuiParentDashboard currentUser={currentUser} />}
+      {currentUser && <MuiParentPortal currentUser={currentUser} />}
     </RoleGuardShell>
   );
 }
