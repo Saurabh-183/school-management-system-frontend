@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Box, Paper, Tab, Tabs } from '@mui/material';
 import {
   Assessment as GradesIcon,
+  Assignment as AssignmentIcon,
   Dashboard as ScheduleIcon,
   EventAvailable as BookIcon,
   EventBusy as LeaveIcon,
@@ -18,6 +19,7 @@ import { MuiStudentDashboard } from '@/components/mui/MuiStudentDashboard';
 import { MuiAcademicsPanel } from '@/components/erp/MuiAcademicsPanel';
 import { MuiGradesFeesPanel } from '@/components/erp/MuiGradesFeesPanel';
 import { MuiLeaveRequestPanel } from '@/components/erp/MuiLeaveRequestPanel';
+import { MuiStudentAssignmentsAndViewer } from '@/components/erp/MuiStudentAssignmentsAndViewer';
 import { MuiStudentStudyChatbot } from '@/components/chatbot/MuiStudentStudyChatbot';
 
 export default function StudentPage() {
@@ -65,6 +67,7 @@ export default function StudentPage() {
               <Tab icon={<AttendanceIcon fontSize="small" />} iconPosition="start" label="Attendance & Subjects" />
               <Tab icon={<LeaveIcon fontSize="small" />} iconPosition="start" label="Leave Requests" />
               <Tab icon={<GradesIcon fontSize="small" />} iconPosition="start" label="Grades, Fees & Notices" />
+              <Tab icon={<AssignmentIcon fontSize="small" />} iconPosition="start" label="Assignments, Resources & Report Cards" />
             </Tabs>
           </Paper>
 
@@ -123,6 +126,8 @@ export default function StudentPage() {
           {tab === 3 && <MuiLeaveRequestPanel currentUser={currentUser} />}
 
           {tab === 4 && <MuiGradesFeesPanel currentUser={currentUser} students={[currentUser]} />}
+
+          {tab === 5 && <MuiStudentAssignmentsAndViewer currentUser={currentUser} />}
 
           <MuiStudentStudyChatbot currentUser={currentUser} />
         </Box>
